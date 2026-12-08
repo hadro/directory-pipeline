@@ -1,0 +1,338 @@
+# Partial error budget, 2026-12-08: tulsa_1921, green_books_and_related, the 12 brewery volumes (the chunks finished so far).
+# ./.venv/bin/python docs/evidence/2026-12-07-phase0-baseline/budget/error_budget.py report output/_phase0/budget/{tulsa_1921_a,tulsa_1921_b,tulsa_1921_c,gb_green_book_1,gb_green_book_2,gb_green_book_3,gb_small,gb_travelguide,brewers}.csv
+
+200655 entries scored on 5126 pages, 14 collections. Budget (baseline surya: wrong + weak + unplaced): 19323 entries (  9.6%).
+
+(a) Bands per collection. Counts; shares are of placed entries, as entry_placement.py prints them.
+    'uncertain': good or partial entries whose box is tall (several printed lines), the lenient
+    band the budget hides; its share is of good + partial.
+collection                                        config        entries unplaced           good        partial           weak          wrong           tall      uncertain
+brewers_guide_for_the_united_states_cana_bd047d10 published        3676       69    2899  80.4%     498  13.8%      75   2.1%     135   3.7%       1   0.0%       1   0.0%
+brewers_guide_for_the_united_states_cana_bd047d10 surya            3676       44    2997  82.5%     528  14.5%      40   1.1%      67   1.8%       1   0.0%       1   0.0%
+brewers_guide_for_the_united_states_cana_bd047d10 surya_join       3676       55    2981  82.3%     529  14.6%      42   1.2%      69   1.9%       1   0.0%       1   0.0%
+brewers_guide_for_the_united_states_cana_bd047d10 cascade          3676       37    3043  83.6%     544  14.9%      40   1.1%      12   0.3%       1   0.0%       1   0.0%
+brewers_guide_for_the_united_states_cana_bd047d10 cascade_join     3676       43    3037  83.6%     543  14.9%      41   1.1%      12   0.3%       1   0.0%       1   0.0%
+brewers_guide_for_the_united_states_cana_c8613600 published        2499       52    1672  68.3%     510  20.8%      72   2.9%     193   7.9%       0   0.0%       0   0.0%
+brewers_guide_for_the_united_states_cana_c8613600 surya            2499       72    1739  71.7%     545  22.5%      45   1.9%      98   4.0%       0   0.0%       0   0.0%
+brewers_guide_for_the_united_states_cana_c8613600 surya_join       2499       90    1727  71.7%     545  22.6%      47   2.0%      90   3.7%       0   0.0%       0   0.0%
+brewers_guide_for_the_united_states_cana_c8613600 cascade          2499       52    1827  74.7%     559  22.8%      48   2.0%      13   0.5%       1   0.0%       1   0.0%
+brewers_guide_for_the_united_states_cana_c8613600 cascade_join     2499       51    1828  74.7%     559  22.8%      49   2.0%      12   0.5%       1   0.0%       1   0.0%
+green_books_and_related                           published      106670    11043   85269  89.2%    6533   6.8%    1739   1.8%    2086   2.2%     958   1.0%     858   0.9%
+green_books_and_related                           surya          106670     3448   93203  90.3%    6715   6.5%    1558   1.5%    1746   1.7%     883   0.9%     784   0.8%
+green_books_and_related                           surya_join     106670     3522   93679  90.8%    6496   6.3%    1450   1.4%    1523   1.5%     878   0.9%     782   0.8%
+green_books_and_related                           cascade        106670     2076   91054  87.1%    9899   9.5%    1779   1.7%    1862   1.8%     245   0.2%     165   0.2%
+green_books_and_related                           cascade_join   106670     2101   92564  88.5%    8731   8.3%    1621   1.6%    1653   1.6%     197   0.2%     124   0.1%
+tovey_s_official_brewers_and_maltsters_d_08b2ae90 published        1712      392     657  49.8%     323  24.5%     166  12.6%     174  13.2%      76   5.8%      70   7.1%
+tovey_s_official_brewers_and_maltsters_d_08b2ae90 surya            1712       49    1028  61.8%     378  22.7%     127   7.6%     130   7.8%      92   5.5%      88   6.3%
+tovey_s_official_brewers_and_maltsters_d_08b2ae90 surya_join       1712       51    1042  62.7%     372  22.4%     114   6.9%     133   8.0%      94   5.7%      91   6.4%
+tovey_s_official_brewers_and_maltsters_d_08b2ae90 cascade          1712        7    1228  72.0%     408  23.9%      48   2.8%      21   1.2%       7   0.4%       7   0.4%
+tovey_s_official_brewers_and_maltsters_d_08b2ae90 cascade_join     1712        8    1232  72.3%     405  23.8%      48   2.8%      19   1.1%       7   0.4%       7   0.4%
+tovey_s_official_brewers_and_maltsters_d_13036980 published        2128      414     984  57.4%     315  18.4%     148   8.6%     267  15.6%     153   8.9%     127   9.8%
+tovey_s_official_brewers_and_maltsters_d_13036980 surya            2128       82    1394  68.1%     331  16.2%     107   5.2%     214  10.5%     180   8.8%     164   9.5%
+tovey_s_official_brewers_and_maltsters_d_13036980 surya_join       2128       85    1386  67.8%     331  16.2%     111   5.4%     215  10.5%     176   8.6%     162   9.4%
+tovey_s_official_brewers_and_maltsters_d_13036980 cascade          2128       28    1703  81.1%     377  18.0%      12   0.6%       8   0.4%       0   0.0%       0   0.0%
+tovey_s_official_brewers_and_maltsters_d_13036980 cascade_join     2128       28    1707  81.3%     370  17.6%      15   0.7%       8   0.4%       0   0.0%       0   0.0%
+tovey_s_official_brewers_and_maltsters_d_1c3611d0 published        2025      612     751  53.1%     253  17.9%     143  10.1%     266  18.8%     146  10.3%     124  12.4%
+tovey_s_official_brewers_and_maltsters_d_1c3611d0 surya            2025       79    1281  65.8%     324  16.6%     121   6.2%     220  11.3%     175   9.0%     158   9.8%
+tovey_s_official_brewers_and_maltsters_d_1c3611d0 surya_join       2025       77    1270  65.2%     322  16.5%     124   6.4%     232  11.9%     167   8.6%     149   9.4%
+tovey_s_official_brewers_and_maltsters_d_1c3611d0 cascade          2025       10    1595  79.2%     361  17.9%      35   1.7%      24   1.2%       9   0.4%       9   0.5%
+tovey_s_official_brewers_and_maltsters_d_1c3611d0 cascade_join     2025       11    1604  79.6%     358  17.8%      30   1.5%      22   1.1%       9   0.4%       8   0.4%
+tovey_s_official_brewers_and_maltsters_d_27263780 published        1656      356     664  51.1%     315  24.2%     122   9.4%     199  15.3%      81   6.2%      78   8.0%
+tovey_s_official_brewers_and_maltsters_d_27263780 surya            1656       43    1032  64.0%     347  21.5%     100   6.2%     134   8.3%     102   6.3%      99   7.2%
+tovey_s_official_brewers_and_maltsters_d_27263780 surya_join       1656       41    1053  65.2%     341  21.1%     101   6.3%     120   7.4%     102   6.3%      98   7.0%
+tovey_s_official_brewers_and_maltsters_d_27263780 cascade          1656        2    1183  71.5%     418  25.3%      31   1.9%      22   1.3%       4   0.2%       4   0.2%
+tovey_s_official_brewers_and_maltsters_d_27263780 cascade_join     1656        2    1199  72.5%     404  24.4%      29   1.8%      22   1.3%       4   0.2%       4   0.2%
+tovey_s_official_brewers_and_maltsters_d_4b912140 published        1704      310     716  51.4%     350  25.1%     131   9.4%     197  14.1%      70   5.0%      63   5.9%
+tovey_s_official_brewers_and_maltsters_d_4b912140 surya            1704       43    1051  63.3%     373  22.5%      97   5.8%     140   8.4%      84   5.1%      77   5.4%
+tovey_s_official_brewers_and_maltsters_d_4b912140 surya_join       1704       42    1054  63.4%     376  22.6%      92   5.5%     140   8.4%      82   4.9%      76   5.3%
+tovey_s_official_brewers_and_maltsters_d_4b912140 cascade          1704       19    1223  72.6%     418  24.8%      26   1.5%      18   1.1%       3   0.2%       3   0.2%
+tovey_s_official_brewers_and_maltsters_d_4b912140 cascade_join     1704       18    1231  73.0%     414  24.6%      20   1.2%      21   1.2%       2   0.1%       2   0.1%
+tovey_s_official_brewers_and_maltsters_d_4f96c920 published        1776      325     786  54.2%     367  25.3%     115   7.9%     183  12.6%      80   5.5%      77   6.7%
+tovey_s_official_brewers_and_maltsters_d_4f96c920 surya            1776       72    1097  64.4%     390  22.9%      99   5.8%     118   6.9%     101   5.9%      97   6.5%
+tovey_s_official_brewers_and_maltsters_d_4f96c920 surya_join       1776       73    1113  65.4%     386  22.7%      93   5.5%     111   6.5%     101   5.9%      95   6.3%
+tovey_s_official_brewers_and_maltsters_d_4f96c920 cascade          1776       23    1232  70.3%     417  23.8%      57   3.3%      47   2.7%      17   1.0%      13   0.8%
+tovey_s_official_brewers_and_maltsters_d_4f96c920 cascade_join     1776       27    1254  71.7%     407  23.3%      50   2.9%      38   2.2%      17   1.0%      13   0.8%
+tovey_s_official_brewers_and_maltsters_d_59b1baf0 published        1352      270     488  45.1%     309  28.6%     126  11.6%     159  14.7%      47   4.3%      43   5.4%
+tovey_s_official_brewers_and_maltsters_d_59b1baf0 surya            1352       90     761  60.3%     332  26.3%      82   6.5%      87   6.9%      65   5.2%      59   5.4%
+tovey_s_official_brewers_and_maltsters_d_59b1baf0 surya_join       1352       89     772  61.1%     323  25.6%      80   6.3%      88   7.0%      57   4.5%      52   4.7%
+tovey_s_official_brewers_and_maltsters_d_59b1baf0 cascade          1352       68     872  67.9%     358  27.9%      34   2.6%      20   1.6%       7   0.5%       7   0.6%
+tovey_s_official_brewers_and_maltsters_d_59b1baf0 cascade_join     1352       67     885  68.9%     347  27.0%      33   2.6%      20   1.6%       4   0.3%       4   0.3%
+tovey_s_official_brewers_and_maltsters_d_5a844a20 published        1626      294     683  51.3%     341  25.6%     118   8.9%     190  14.3%      59   4.4%      54   5.3%
+tovey_s_official_brewers_and_maltsters_d_5a844a20 surya            1626       43    1008  63.7%     361  22.8%     100   6.3%     114   7.2%      82   5.2%      71   5.2%
+tovey_s_official_brewers_and_maltsters_d_5a844a20 surya_join       1626       46    1011  64.0%     361  22.8%      95   6.0%     113   7.2%      78   4.9%      72   5.2%
+tovey_s_official_brewers_and_maltsters_d_5a844a20 cascade          1626       22    1151  71.8%     383  23.9%      54   3.4%      16   1.0%       5   0.3%       5   0.3%
+tovey_s_official_brewers_and_maltsters_d_5a844a20 cascade_join     1626       22    1154  71.9%     381  23.8%      52   3.2%      17   1.1%       5   0.3%       5   0.3%
+tovey_s_official_brewers_and_maltsters_d_e0d472a0 published        2005      387     990  61.2%     332  20.5%     118   7.3%     178  11.0%     105   6.5%     101   7.6%
+tovey_s_official_brewers_and_maltsters_d_e0d472a0 surya            2005       69    1359  70.2%     359  18.5%      99   5.1%     119   6.1%     118   6.1%     115   6.7%
+tovey_s_official_brewers_and_maltsters_d_e0d472a0 surya_join       2005       76    1365  70.8%     353  18.3%      96   5.0%     115   6.0%     120   6.2%     116   6.8%
+tovey_s_official_brewers_and_maltsters_d_e0d472a0 cascade          2005       23    1572  79.3%     362  18.3%      37   1.9%      11   0.6%       6   0.3%       6   0.3%
+tovey_s_official_brewers_and_maltsters_d_e0d472a0 cascade_join     2005       23    1576  79.5%     357  18.0%      36   1.8%      13   0.7%       6   0.3%       6   0.3%
+tovey_s_official_brewers_and_maltsters_d_e43210e0 published        1983      399     886  55.9%     306  19.3%     141   8.9%     251  15.8%      96   6.1%      84   7.0%
+tovey_s_official_brewers_and_maltsters_d_e43210e0 surya            1983       57    1251  65.0%     340  17.7%     123   6.4%     212  11.0%     114   5.9%     108   6.8%
+tovey_s_official_brewers_and_maltsters_d_e43210e0 surya_join       1983       61    1248  64.9%     334  17.4%     129   6.7%     211  11.0%     110   5.7%     104   6.6%
+tovey_s_official_brewers_and_maltsters_d_e43210e0 cascade          1983       34    1505  77.2%     375  19.2%      38   1.9%      31   1.6%      16   0.8%      16   0.9%
+tovey_s_official_brewers_and_maltsters_d_e43210e0 cascade_join     1983       30    1519  77.8%     369  18.9%      37   1.9%      28   1.4%      11   0.6%      11   0.6%
+tulsa_1921                                        published       69843     2091   42788  63.2%   14668  21.6%    3128   4.6%    7168  10.6%    1324   2.0%     635   1.1%
+tulsa_1921                                        surya           69843     1637   46661  68.4%   14147  20.7%    2032   3.0%    5366   7.9%    1100   1.6%     550   0.9%
+tulsa_1921                                        surya_join      69843     1646   48586  71.2%   13733  20.1%    2036   3.0%    3842   5.6%    1125   1.6%     541   0.9%
+tulsa_1921                                        cascade         69843     1535   47343  69.3%   15290  22.4%    1976   2.9%    3699   5.4%     715   1.0%     366   0.6%
+tulsa_1921                                        cascade_join    69843     1492   49326  72.2%   14896  21.8%    1843   2.7%    2286   3.3%     761   1.1%     373   0.6%
+ALL                                               published      200655    17014  140233  76.4%   25420  13.8%    6342   3.5%   11646   6.3%    3196   1.7%    2315   1.4%
+ALL                                               surya          200655     5828  155862  80.0%   25470  13.1%    4730   2.4%    8765   4.5%    3097   1.6%    2371   1.3%
+ALL                                               surya_join     200655     5954  158287  81.3%   24802  12.7%    4610   2.4%    7002   3.6%    3091   1.6%    2339   1.3%
+ALL                                               cascade        200655     3936  156531  79.6%   30169  15.3%    4215   2.1%    5804   3.0%    1036   0.5%     603   0.3%
+ALL                                               cascade_join   200655     3923  160116  81.4%   28541  14.5%    3904   2.0%    4171   2.1%    1025   0.5%     559   0.3%
+
+(b) Budget per collection x census branch. Share of the whole budget (19323); 'entries' is every scored entry in the cell.
+collection                                        branch           entries  budget of cell of budget
+brewers_guide_for_the_united_states_cana_bd047d10 guard1                74       7    9.5%      0.0%
+brewers_guide_for_the_united_states_cana_bd047d10 no_gutter           3578     143    4.0%      0.7%
+brewers_guide_for_the_united_states_cana_bd047d10 plan_none             24       1    4.2%      0.0%
+brewers_guide_for_the_united_states_cana_c8613600 guard1               112      12   10.7%      0.1%
+brewers_guide_for_the_united_states_cana_c8613600 no_gutter           2387     203    8.5%      1.1%
+green_books_and_related                           guard1              6732     569    8.5%      2.9%
+green_books_and_related                           guard2               738     225   30.5%      1.2%
+green_books_and_related                           locate_fail         1388     252   18.2%      1.3%
+green_books_and_related                           no_gutter          56396    4396    7.8%     22.8%
+green_books_and_related                           plan_none            338      35   10.4%      0.2%
+green_books_and_related                           ran:per-column      7330     526    7.2%      2.7%
+green_books_and_related                           ran:whole-page     21434     149    0.7%      0.8%
+green_books_and_related                           span_fail          12314     600    4.9%      3.1%
+tovey_s_official_brewers_and_maltsters_d_08b2ae90 guard1               152      31   20.4%      0.2%
+tovey_s_official_brewers_and_maltsters_d_08b2ae90 guard2                32       3    9.4%      0.0%
+tovey_s_official_brewers_and_maltsters_d_08b2ae90 no_gutter           1528     272   17.8%      1.4%
+tovey_s_official_brewers_and_maltsters_d_13036980 guard1               191      46   24.1%      0.2%
+tovey_s_official_brewers_and_maltsters_d_13036980 guard2                30       4   13.3%      0.0%
+tovey_s_official_brewers_and_maltsters_d_13036980 no_gutter           1907     353   18.5%      1.8%
+tovey_s_official_brewers_and_maltsters_d_1c3611d0 guard1               155      26   16.8%      0.1%
+tovey_s_official_brewers_and_maltsters_d_1c3611d0 guard2                35      10   28.6%      0.1%
+tovey_s_official_brewers_and_maltsters_d_1c3611d0 no_gutter           1835     384   20.9%      2.0%
+tovey_s_official_brewers_and_maltsters_d_27263780 guard1               198      45   22.7%      0.2%
+tovey_s_official_brewers_and_maltsters_d_27263780 guard2                57       9   15.8%      0.0%
+tovey_s_official_brewers_and_maltsters_d_27263780 locate_fail           32       9   28.1%      0.0%
+tovey_s_official_brewers_and_maltsters_d_27263780 no_gutter           1369     214   15.6%      1.1%
+tovey_s_official_brewers_and_maltsters_d_4b912140 guard1                26       3   11.5%      0.0%
+tovey_s_official_brewers_and_maltsters_d_4b912140 no_gutter           1678     277   16.5%      1.4%
+tovey_s_official_brewers_and_maltsters_d_4f96c920 guard1               122      13   10.7%      0.1%
+tovey_s_official_brewers_and_maltsters_d_4f96c920 no_gutter           1654     276   16.7%      1.4%
+tovey_s_official_brewers_and_maltsters_d_59b1baf0 guard1               143      15   10.5%      0.1%
+tovey_s_official_brewers_and_maltsters_d_59b1baf0 guard2               151      27   17.9%      0.1%
+tovey_s_official_brewers_and_maltsters_d_59b1baf0 no_gutter           1058     217   20.5%      1.1%
+tovey_s_official_brewers_and_maltsters_d_5a844a20 guard1               200      40   20.0%      0.2%
+tovey_s_official_brewers_and_maltsters_d_5a844a20 no_gutter           1426     217   15.2%      1.1%
+tovey_s_official_brewers_and_maltsters_d_e0d472a0 guard1                61       3    4.9%      0.0%
+tovey_s_official_brewers_and_maltsters_d_e0d472a0 guard2                35       4   11.4%      0.0%
+tovey_s_official_brewers_and_maltsters_d_e0d472a0 locate_fail           35       4   11.4%      0.0%
+tovey_s_official_brewers_and_maltsters_d_e0d472a0 no_gutter           1874     276   14.7%      1.4%
+tovey_s_official_brewers_and_maltsters_d_e43210e0 guard1                73      13   17.8%      0.1%
+tovey_s_official_brewers_and_maltsters_d_e43210e0 locate_fail           35      22   62.9%      0.1%
+tovey_s_official_brewers_and_maltsters_d_e43210e0 no_gutter           1838     344   18.7%      1.8%
+tovey_s_official_brewers_and_maltsters_d_e43210e0 ran:per-column        37      13   35.1%      0.1%
+tulsa_1921                                        guard1             15138    1901   12.6%      9.8%
+tulsa_1921                                        guard2              8203    2426   29.6%     12.6%
+tulsa_1921                                        locate_fail         8897    1356   15.2%      7.0%
+tulsa_1921                                        no_gutter          35308    3103    8.8%     16.1%
+tulsa_1921                                        plan_none             80       7    8.8%      0.0%
+tulsa_1921                                        ran:per-column       298      34   11.4%      0.2%
+tulsa_1921                                        ran:whole-page        81       1    1.2%      0.0%
+tulsa_1921                                        span_fail           1838     207   11.3%      1.1%
+  all collections: no_gutter 10675 (55.2%), guard1 2724 (14.1%), guard2 2708 (14.0%), locate_fail 1643 (8.5%), span_fail 807 (4.2%), ran:per-column 573 (3.0%), ran:whole-page 150 (0.8%), plan_none 43 (0.2%)
+  every scored page is in the census CSV.
+
+(c) Budget by the baseline box's tall flag (unplaced entries have no box).
+collection                                                    tall        not tall        unplaced
+brewers_guide_for_the_united_states_cana_bd047d10         0   0.0%      107  70.9%       44  29.1%
+brewers_guide_for_the_united_states_cana_c8613600         0   0.0%      143  66.5%       72  33.5%
+green_books_and_related                                  99   1.5%     3205  47.5%     3448  51.1%
+tovey_s_official_brewers_and_maltsters_d_08b2ae90         4   1.3%      253  82.7%       49  16.0%
+tovey_s_official_brewers_and_maltsters_d_13036980        16   4.0%      305  75.7%       82  20.3%
+tovey_s_official_brewers_and_maltsters_d_1c3611d0        17   4.0%      324  77.1%       79  18.8%
+tovey_s_official_brewers_and_maltsters_d_27263780         3   1.1%      231  83.4%       43  15.5%
+tovey_s_official_brewers_and_maltsters_d_4b912140         7   2.5%      230  82.1%       43  15.4%
+tovey_s_official_brewers_and_maltsters_d_4f96c920         4   1.4%      213  73.7%       72  24.9%
+tovey_s_official_brewers_and_maltsters_d_59b1baf0         6   2.3%      163  62.9%       90  34.7%
+tovey_s_official_brewers_and_maltsters_d_5a844a20        11   4.3%      203  79.0%       43  16.7%
+tovey_s_official_brewers_and_maltsters_d_e0d472a0         3   1.0%      215  74.9%       69  24.0%
+tovey_s_official_brewers_and_maltsters_d_e43210e0         6   1.5%      329  83.9%       57  14.5%
+tulsa_1921                                              550   6.1%     6848  75.8%     1637  18.1%
+ALL                                                     726   3.8%    12769  66.1%     5828  30.2%
+
+(d) Recoverable: budget entries that another configuration boxes good or partial; 'lost': baseline good/partial entries it puts in the budget.
+collection                                          budget       surya_join rec/lost          cascade rec/lost     cascade_join rec/lost
+brewers_guide_for_the_united_states_cana_bd047d10      151        4   2.6% /      19       74  49.0% /      12       73  48.3% /      18
+brewers_guide_for_the_united_states_cana_c8613600      215        7   3.3% /      19      126  58.6% /      24      126  58.6% /      23
+green_books_and_related                               6752      432   6.4% /     175     2387  35.4% /    1352     2693  39.9% /    1316
+tovey_s_official_brewers_and_maltsters_d_08b2ae90      306       26   8.5% /      18      244  79.7% /      14      245  80.1% /      14
+tovey_s_official_brewers_and_maltsters_d_13036980      403       10   2.5% /      18      363  90.1% /       8      363  90.1% /      11
+tovey_s_official_brewers_and_maltsters_d_1c3611d0      420       17   4.0% /      30      367  87.4% /      16      373  88.8% /      16
+tovey_s_official_brewers_and_maltsters_d_27263780      277       28  10.1% /      13      246  88.8% /      24      249  89.9% /      25
+tovey_s_official_brewers_and_maltsters_d_4b912140      280       19   6.8% /      13      224  80.0% /       7      232  82.9% /      11
+tovey_s_official_brewers_and_maltsters_d_4f96c920      289       23   8.0% /      11      176  60.9% /      14      188  65.1% /      14
+tovey_s_official_brewers_and_maltsters_d_59b1baf0      259       14   5.4% /      12      151  58.3% /      14      158  61.0% /      19
+tovey_s_official_brewers_and_maltsters_d_5a844a20      257       11   4.3% /       8      188  73.2% /      23      188  73.2% /      22
+tovey_s_official_brewers_and_maltsters_d_e0d472a0      287       23   8.0% /      23      234  81.5% /      18      236  82.2% /      21
+tovey_s_official_brewers_and_maltsters_d_e43210e0      392       13   3.3% /      22      300  76.5% /      11      310  79.1% /      13
+tulsa_1921                                            9035     2805  31.0% /    1294     3641  40.3% /    1816     5183  57.4% /    1769
+ALL                                                  19323     3432  17.8% /    1675     8721  45.1% /    3353    10617  54.9% /    3292
+
+(e) Both objectives, side by side; neither is picked here. Budget = wrong + weak + unplaced, a share
+    of all entries (N1). Phase 2's bar = good share and wrong + weak, shares of placed entries.
+collection                                        config                budget good/placed (wr+wk)/placed
+brewers_guide_for_the_united_states_cana_bd047d10 published         279   7.6%       80.4%           5.8%
+brewers_guide_for_the_united_states_cana_bd047d10 surya             151   4.1%       82.5%           2.9%
+brewers_guide_for_the_united_states_cana_bd047d10 surya_join        166   4.5%       82.3%           3.1%
+brewers_guide_for_the_united_states_cana_bd047d10 cascade            89   2.4%       83.6%           1.4%
+brewers_guide_for_the_united_states_cana_bd047d10 cascade_join       96   2.6%       83.6%           1.5%
+brewers_guide_for_the_united_states_cana_c8613600 published         317  12.7%       68.3%          10.8%
+brewers_guide_for_the_united_states_cana_c8613600 surya             215   8.6%       71.7%           5.9%
+brewers_guide_for_the_united_states_cana_c8613600 surya_join        227   9.1%       71.7%           5.7%
+brewers_guide_for_the_united_states_cana_c8613600 cascade           113   4.5%       74.7%           2.5%
+brewers_guide_for_the_united_states_cana_c8613600 cascade_join      112   4.5%       74.7%           2.5%
+green_books_and_related                           published       14868  13.9%       89.2%           4.0%
+green_books_and_related                           surya            6752   6.3%       90.3%           3.2%
+green_books_and_related                           surya_join       6495   6.1%       90.8%           2.9%
+green_books_and_related                           cascade          5717   5.4%       87.1%           3.5%
+green_books_and_related                           cascade_join     5375   5.0%       88.5%           3.1%
+tovey_s_official_brewers_and_maltsters_d_08b2ae90 published         732  42.8%       49.8%          25.8%
+tovey_s_official_brewers_and_maltsters_d_08b2ae90 surya             306  17.9%       61.8%          15.5%
+tovey_s_official_brewers_and_maltsters_d_08b2ae90 surya_join        298  17.4%       62.7%          14.9%
+tovey_s_official_brewers_and_maltsters_d_08b2ae90 cascade            76   4.4%       72.0%           4.0%
+tovey_s_official_brewers_and_maltsters_d_08b2ae90 cascade_join       75   4.4%       72.3%           3.9%
+tovey_s_official_brewers_and_maltsters_d_13036980 published         829  39.0%       57.4%          24.2%
+tovey_s_official_brewers_and_maltsters_d_13036980 surya             403  18.9%       68.1%          15.7%
+tovey_s_official_brewers_and_maltsters_d_13036980 surya_join        411  19.3%       67.8%          16.0%
+tovey_s_official_brewers_and_maltsters_d_13036980 cascade            48   2.3%       81.1%           1.0%
+tovey_s_official_brewers_and_maltsters_d_13036980 cascade_join       51   2.4%       81.3%           1.1%
+tovey_s_official_brewers_and_maltsters_d_1c3611d0 published        1021  50.4%       53.1%          28.9%
+tovey_s_official_brewers_and_maltsters_d_1c3611d0 surya             420  20.7%       65.8%          17.5%
+tovey_s_official_brewers_and_maltsters_d_1c3611d0 surya_join        433  21.4%       65.2%          18.3%
+tovey_s_official_brewers_and_maltsters_d_1c3611d0 cascade            69   3.4%       79.2%           2.9%
+tovey_s_official_brewers_and_maltsters_d_1c3611d0 cascade_join       63   3.1%       79.6%           2.6%
+tovey_s_official_brewers_and_maltsters_d_27263780 published         677  40.9%       51.1%          24.7%
+tovey_s_official_brewers_and_maltsters_d_27263780 surya             277  16.7%       64.0%          14.5%
+tovey_s_official_brewers_and_maltsters_d_27263780 surya_join        262  15.8%       65.2%          13.7%
+tovey_s_official_brewers_and_maltsters_d_27263780 cascade            55   3.3%       71.5%           3.2%
+tovey_s_official_brewers_and_maltsters_d_27263780 cascade_join       53   3.2%       72.5%           3.1%
+tovey_s_official_brewers_and_maltsters_d_4b912140 published         638  37.4%       51.4%          23.5%
+tovey_s_official_brewers_and_maltsters_d_4b912140 surya             280  16.4%       63.3%          14.3%
+tovey_s_official_brewers_and_maltsters_d_4b912140 surya_join        274  16.1%       63.4%          14.0%
+tovey_s_official_brewers_and_maltsters_d_4b912140 cascade            63   3.7%       72.6%           2.6%
+tovey_s_official_brewers_and_maltsters_d_4b912140 cascade_join       59   3.5%       73.0%           2.4%
+tovey_s_official_brewers_and_maltsters_d_4f96c920 published         623  35.1%       54.2%          20.5%
+tovey_s_official_brewers_and_maltsters_d_4f96c920 surya             289  16.3%       64.4%          12.7%
+tovey_s_official_brewers_and_maltsters_d_4f96c920 surya_join        277  15.6%       65.4%          12.0%
+tovey_s_official_brewers_and_maltsters_d_4f96c920 cascade           127   7.2%       70.3%           5.9%
+tovey_s_official_brewers_and_maltsters_d_4f96c920 cascade_join      115   6.5%       71.7%           5.0%
+tovey_s_official_brewers_and_maltsters_d_59b1baf0 published         555  41.1%       45.1%          26.3%
+tovey_s_official_brewers_and_maltsters_d_59b1baf0 surya             259  19.2%       60.3%          13.4%
+tovey_s_official_brewers_and_maltsters_d_59b1baf0 surya_join        257  19.0%       61.1%          13.3%
+tovey_s_official_brewers_and_maltsters_d_59b1baf0 cascade           122   9.0%       67.9%           4.2%
+tovey_s_official_brewers_and_maltsters_d_59b1baf0 cascade_join      120   8.9%       68.9%           4.1%
+tovey_s_official_brewers_and_maltsters_d_5a844a20 published         602  37.0%       51.3%          23.1%
+tovey_s_official_brewers_and_maltsters_d_5a844a20 surya             257  15.8%       63.7%          13.5%
+tovey_s_official_brewers_and_maltsters_d_5a844a20 surya_join        254  15.6%       64.0%          13.2%
+tovey_s_official_brewers_and_maltsters_d_5a844a20 cascade            92   5.7%       71.8%           4.4%
+tovey_s_official_brewers_and_maltsters_d_5a844a20 cascade_join       91   5.6%       71.9%           4.3%
+tovey_s_official_brewers_and_maltsters_d_e0d472a0 published         683  34.1%       61.2%          18.3%
+tovey_s_official_brewers_and_maltsters_d_e0d472a0 surya             287  14.3%       70.2%          11.3%
+tovey_s_official_brewers_and_maltsters_d_e0d472a0 surya_join        287  14.3%       70.8%          10.9%
+tovey_s_official_brewers_and_maltsters_d_e0d472a0 cascade            71   3.5%       79.3%           2.4%
+tovey_s_official_brewers_and_maltsters_d_e0d472a0 cascade_join       72   3.6%       79.5%           2.5%
+tovey_s_official_brewers_and_maltsters_d_e43210e0 published         791  39.9%       55.9%          24.7%
+tovey_s_official_brewers_and_maltsters_d_e43210e0 surya             392  19.8%       65.0%          17.4%
+tovey_s_official_brewers_and_maltsters_d_e43210e0 surya_join        401  20.2%       64.9%          17.7%
+tovey_s_official_brewers_and_maltsters_d_e43210e0 cascade           103   5.2%       77.2%           3.5%
+tovey_s_official_brewers_and_maltsters_d_e43210e0 cascade_join       95   4.8%       77.8%           3.3%
+tulsa_1921                                        published       12387  17.7%       63.2%          15.2%
+tulsa_1921                                        surya            9035  12.9%       68.4%          10.8%
+tulsa_1921                                        surya_join       7524  10.8%       71.2%           8.6%
+tulsa_1921                                        cascade          7210  10.3%       69.3%           8.3%
+tulsa_1921                                        cascade_join     5621   8.0%       72.2%           6.0%
+ALL                                               published       35002  17.4%       76.4%           9.8%
+ALL                                               surya           19323   9.6%       80.0%           6.9%
+ALL                                               surya_join      17566   8.8%       81.3%           6.0%
+ALL                                               cascade         13955   7.0%       79.6%           5.1%
+ALL                                               cascade_join    11998   6.0%       81.4%           4.1%
+
+(f) Street pages: pages whose entries carry a street_name field (Tulsa 1921's street section is
+    150 pages, 21,902 entries). Counts, then wrong as a share of placed and of all entries.
+collection                                        config        entries     good  partial     weak    wrong unplaced wrong/placed wrong/all
+tulsa_1921                                        published       21902    14809      567       45     4835     1646        23.9%     22.1%
+tulsa_1921                                        surya           21902    16544      525       48     3214     1571        15.8%     14.7%
+tulsa_1921                                        surya_join      21902    18368      331       31     1601     1571         7.9%      7.3%
+tulsa_1921                                        cascade         21902    17785      606       24     1997     1490         9.8%      9.1%
+tulsa_1921                                        cascade_join    21902    19476      322       14      651     1439         3.2%      3.0%
+  150 street pages scored.
+
+(g) Phases ranked by entries. MEASURED rows: budget entries the arm boxes good or partial, the
+    baseline good/partial entries it loses to the budget, and the net. UPPER BOUND rows: every budget
+    entry on the pages the phase can touch (the phase cannot recover more), and how many of them
+    surya_join (Phase 1) still leaves in the budget. Upper bounds overlap one another; do not add them.
+phase     kind           pages  entries  budget/recov of budget   lost     net    left by surya_join
+P1 N2     measured        5126   200655          3432     17.8%   1675    1757                        surya_join
+P2 N5     measured        5126   200655          8721     45.1%   3353    5368                        cascade
+P2 N5     measured        5126   200655         10617     54.9%   3292    7325                        cascade_join
+N4        upper bound     1254    79507          8031     41.6%                                 6297
+E1        upper bound     1915    91976         11072     57.3%                                 9755
+E2sup     upper bound      752    45015          6303     32.6%                                 4996
+E6        upper bound      119     9281          2708     14.0%                                 1844
+E7        upper bound      261    14152           807      4.2%                                  701
+E5        upper bound       97    10387          1643      8.5%                                  985
+E3/E4     upper bound     2280   106819         14614     75.6%                                13010
+E3-E5     upper bound     2300   107735         14761     76.4%                                13141
+  E2 (split boxes crossing a confirmed gutter): NOT COMPUTABLE here. The score CSV keeps each
+  entry's band, not its box, and no gutter is confirmed until the Phase 0 labels are scored.
+  E2sup is its page-level superset.
+  N4     Phase 3 N4 option A: pages hoisting a mid-page line (hoist_pages.csv, n_mid > 0)
+  E1     Phase 3 E1 bake-off: a midpoint gutter crossed by a body line, or a narrow-profile-only gutter
+  E2sup  Phase 3 E2, page superset only: a midpoint gutter crossed by a body line
+  E6     Phase 4 E6: Guard 2 pages (needs its cause census first)
+  E7     Phase 4 E7: span_fail pages
+  E5     Phase 4 E5 (column start): locate_fail pages
+  E3/E4  Phase 4 E3/E4 (strips, tall-box split): pages with >= 1 tall Surya box (census n_tall_boxes)
+  E3-E5  Phase 4 E3-E5: union of the two rows above
+
+  Upper-bound budget entries per collection (columns as above):
+  collection                                          budget      N4      E1   E2sup      E6      E7      E5   E3/E4   E3-E5
+  brewers_guide_for_the_united_states_cana_bd047d10      151       7      22       2       0       0       0       7       7
+  brewers_guide_for_the_united_states_cana_c8613600      215      12      62       4       0       0       0      10      10
+  green_books_and_related                               6752    1942    2190    1247     225     600     252    2630    2777
+  tovey_s_official_brewers_and_maltsters_d_08b2ae90      306      33     112      32       3       0       0     283     283
+  tovey_s_official_brewers_and_maltsters_d_13036980      403      46     164      10       4       0       0     378     378
+  tovey_s_official_brewers_and_maltsters_d_1c3611d0      420      26     173      26      10       0       0     389     389
+  tovey_s_official_brewers_and_maltsters_d_27263780      277      50     109      11       9       0       9     270     270
+  tovey_s_official_brewers_and_maltsters_d_4b912140      280       3     115       3       0       0       0     256     256
+  tovey_s_official_brewers_and_maltsters_d_4f96c920      289      13     135      13       0       0       0     266     266
+  tovey_s_official_brewers_and_maltsters_d_59b1baf0      259      35      98      34      27       0       0     217     217
+  tovey_s_official_brewers_and_maltsters_d_5a844a20      257      40      90      18       0       0       0     240     240
+  tovey_s_official_brewers_and_maltsters_d_e0d472a0      287       7     129       3       4       0       4     278     278
+  tovey_s_official_brewers_and_maltsters_d_e43210e0      392      13     114      13       0       0      22     360     360
+  tulsa_1921                                            9035    5804    7559    4887    2426     207    1356    9030    9030
+
+(h) Reconciliation: every scored entry counted exactly once in every table.
+  entries by collection: 200655 = 200655
+  entries by collection x branch: 200655 = 200655
+  budget by collection x branch: 19323 = 19323
+  budget by tall flag: 19323 = 19323
+  objectives: surya budget per collection = budget by branch: 19323 = 19323
+  objectives: published budget + good + partial: 200655 = 200655
+  objectives: surya budget + good + partial: 200655 = 200655
+  objectives: surya_join budget + good + partial: 200655 = 200655
+  objectives: cascade budget + good + partial: 200655 = 200655
+  objectives: cascade_join budget + good + partial: 200655 = 200655
+  published bands: 200655 = 200655
+  surya bands: 200655 = 200655
+  surya_join bands: 200655 = 200655
+  cascade bands: 200655 = 200655
+  cascade_join bands: 200655 = 200655
+  street pages, published bands: 21902 = 21902
+  street pages, surya bands: 21902 = 21902
+  street pages, surya_join bands: 21902 = 21902
+  street pages, cascade bands: 21902 = 21902
+  street pages, cascade_join bands: 21902 = 21902
+  target E6 budget = branch guard2 in (b): 2708 = 2708
+  target E6 entries = branch guard2 in (b): 9281 = 9281
+  target E7 budget = branch span_fail in (b): 807 = 807
+  target E7 entries = branch span_fail in (b): 14152 = 14152
+  target E5 budget = branch locate_fail in (b): 1643 = 1643
+  target E5 entries = branch locate_fail in (b): 10387 = 10387

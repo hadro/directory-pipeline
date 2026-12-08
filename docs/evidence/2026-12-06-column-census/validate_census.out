@@ -1,0 +1,21 @@
+# Branch check: 278 pages, up to 30 per branch (seed 0)
+
+  census        real aligner  pages
+  gemini_empty  gemini_empty      8
+  guard1        guard1           30
+  guard2        guard2           30
+  locate_fail   locate_fail      30
+  no_gemini     no_gemini        30
+  no_gutter     no_gutter        30
+  no_lines      no_lines         30
+  plan_none     plan_none        30
+  ran           ran              30
+  span_fail     span_fail        30
+
+  ran pages, _alignment_cost keeps: {'per-column': 19, 'whole-page': 11}
+
+# Text choice: chosen model has a *_aligned.json beside the page
+  10,353 of 10,359 classified pages; without: 6
+
+# x1gap_column_major vs the real _legacy_reading_order output (band ever decreases)
+  (census, band decreases): {(0, 0): 3960, (1, 0): 52, (1, 1): 6464} over 10,476 pages with lines
