@@ -50,6 +50,19 @@ width-aware line floor (merged, PR #14), and the row join
 The published brewery boxes predate today's aligner: re-aligning on `main` alone takes
 Tovey's from 21% wrong to 9%.
 
+## Planned work: column separation and line placement roadmap
+
+A research-backed, phased plan for the next step change in column separation and
+entry→line placement lives at `docs/plans/column-separation-roadmap.md` (created
+2026-12-06). It combines a census of which `plan_columns()` branch the 10,515 production
+pages take, a page-image pass, the repo's own plans and evidence, and a cited literature
+and model survey. **Bottom line: the next gain is in the boxes, not the gutters.** In order:
+an error budget; `join_rows` into production; the Indra cascade per collection (not on the
+Green Books); then gutter-hoist option A and a gutter bake-off; dense-page fixes; and only
+then paid Gemini pilots (column markers, tiles, `box_2d`). The census scripts are saved,
+unreviewed, in `docs/evidence/2026-12-06-column-census/`. Read the plan before any column,
+gutter, line-detector or binder work.
+
 ## Evaluation: TypeSafe AI's Jev
 
 An assessment of [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) — TypeSafe AI's non-generative "System One" model (launched 2026-09-15) that returns calibrated typed decisions (`Noul` / `Choice` / `Score`) instead of text — lives at `docs/plans/jev-evaluation.md` (created 2026-09-20). **Bottom line: Jev cannot do NER or OCR** (it does not generate text, and rejects unconstrained string fields), so it is not a replacement for `extract_entries.py`, the sibling repo's Qwen fine-tune, or anything in the Hugging Face plan. It *is* a candidate for the routing/gating layer: non-entry rejection before NER, `detect_sections` Phase 5 boundary adjudication, and the `_INFER_RULES` category residue. Read it before evaluating any classification-only model backend; nothing is committed to, and the doc proposes one measured shadow run before any wiring.
@@ -240,7 +253,8 @@ refused all 21,902 of those entries. `street_name` is now never identity, and a 
 `surname` + `given_name` binds by the full name. Re-binding Tulsa is safe again.
 
 Cross-repo handoff for the 2026-09-04 audit and the outstanding policy decision:
-`../green-books/docs/alignment-audit-2026-09-04.md`.
+`../green-books/docs/alignment-audit-2026-09-04.md`. That file is on green-books branch
+`alignment-rebind-csvs`, not on `main`.
 
 ## Supported sources
 
