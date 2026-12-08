@@ -59,9 +59,16 @@ pages take, a page-image pass, the repo's own plans and evidence, and a cited li
 and model survey. **Bottom line: the next gain is in the boxes, not the gutters.** In order:
 an error budget; `join_rows` into production; the Indra cascade per collection (not on the
 Green Books); then gutter-hoist option A and a gutter bake-off; dense-page fixes; and only
-then paid Gemini pilots (column markers, tiles, `box_2d`). The census scripts are saved,
-unreviewed, in `docs/evidence/2026-12-06-column-census/`. Read the plan before any column,
+then paid Gemini pilots (column markers, tiles, `box_2d`). Read the plan before any column,
 gutter, line-detector or binder work.
+
+**Phase 0 (the baseline) is done except the column labels** (results:
+`docs/evidence/2026-12-07-phase0-baseline/`, 2026-12-08). The error budget scores 341,515
+entries. Under today's `main` 10.9% are wrong, weak or unplaced. **The boxes on disk score
+18.7%**, so re-aligning and re-binding on today's code is worth more than any new phase. The
+join alone meets Phase 1's bars, with no picture mask needed. Per-column alignment ships on
+only 643 of 10,515 pages. Indra mirrors now exist for every census page
+(`output/_indra_lines_2048_nosplit/`).
 
 ## Evaluation: TypeSafe AI's Jev
 
@@ -237,6 +244,12 @@ Refusing is a result. An entry with no confident match gets no box rather than a
 guess — a confidently wrong box is the failure this exists to prevent. Refusals land in
 `unplaced_entries` in each page's `*_entries.json`; collate them with
 `tools/collate_review_queue.py`.
+
+**`tools/patch_canvas_fragments.py` does not follow that rule yet.** A refused entry keeps
+whatever `canvas_fragment` it had ("Leave whatever is there"), and no `unplaced_entries` is
+written. After a re-align those are stale boxes: 375 on Tovey's, most of them wrong.
+`extract_entries.py` resets them to the bare canvas URI. Fix the tool before re-binding
+anything on disk: `docs/evidence/2026-12-07-phase0-baseline/brewery-realign/binder_gap.md`.
 
 `tools/audit_entry_bindings.py` measures placement without ground truth and is the
 before/after checkpoint for any change to alignment or binding. **Coverage is not

@@ -1,0 +1,9 @@
+3101 census pages hoist a line; 2715 hoist a mid-page line (41009 lines). By census branch:
+  guard1         1045
+  ran             807
+  guard2          341
+  span_fail       284
+  locate_fail     234
+  gemini_empty      4
+2026-09-22 evidence, for scale: 1,676 pages past Guard 1 (7,346 mid-page lines) + 997 Guard 1 pages = 2,673; here 1670 (7658 lines) + 1045 = 2715.
+-> output/_phase0/hoist_pages.csv

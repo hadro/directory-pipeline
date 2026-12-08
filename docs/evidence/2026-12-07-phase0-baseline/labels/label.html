@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Column labels</title>
+<style>
+html,body{margin:0;height:100%;background:#222;color:#eee;font:14px system-ui,sans-serif}
+#bar{height:56px;box-sizing:border-box;padding:6px 12px;background:#111;display:flex;flex-direction:column;justify-content:center}
+#help{color:#9ab;font-size:12px}
+#stage{position:absolute;top:56px;bottom:0;left:0;right:0;overflow:hidden;text-align:center}
+#wrap{position:relative;display:inline-block;height:100%;cursor:crosshair;user-select:none}
+#img{height:100%;display:block;-webkit-user-drag:none}
+.band{position:absolute;top:0;bottom:0;background:rgba(255,200,0,.35);border-left:1px solid #fc0;border-right:1px solid #fc0;cursor:pointer}
+.band:hover{background:rgba(255,60,60,.45)}
+#note{width:22em}
+button,input{font:inherit}
+.tag{padding:1px 6px;border-radius:3px;background:#345;margin-left:6px}
+</style></head><body>
+<div id="bar">
+ <div><b id="prog"></b> <span id="state"></span>
+  <input id="note" placeholder="note (Enter to leave the box)" maxlength="200">
+  <button id="exp">Export labels.json</button> <button id="imp">Import</button>
+  <input type="file" id="file" accept=".json" hidden></div>
+ <div id="help">1-9 column count (1 = no gutter) | drag across a gutter, or click twice (left edge, right edge) | click a band to remove it | s spread | r one column of long rows (Surya would need to split) | x skip / not text | arrows or Space: next/prev | n: next unlabelled | Esc cancels a click</div>
+</div>
+<div id="stage"><div id="wrap"><img id="img"></div></div>
+<script src="pages.js"></script>
+<script>
+const KEY = "columnLabels-2026-12-07";
+let labels = JSON.parse(localStorage.getItem(KEY) || "{}");
+let i = 0, drag = null, first = null;
+const $ = id => document.getElementById(id), img = $("img"), wrap = $("wrap");
+const cur = () => PAGES[i];
+const lab = () => labels[cur().id] || (labels[cur().id] = {ncols: null, gutters: [], spread: false, skip: false, rows: false, note: ""});
+const save = () => localStorage.setItem(KEY, JSON.stringify(labels));
+const done = l => l && (l.skip || l.spread || l.ncols);
+const enc = p => p.split("/").map(encodeURIComponent).join("/");
+
+function show() {
+  img.src = enc(cur().image);
+  render();
+}
+function render() {
+  const l = labels[cur().id] || {gutters: []};
+  wrap.querySelectorAll(".band").forEach(b => b.remove());
+  const k = img.clientWidth / (img.naturalWidth || 1);
+  l.gutters.forEach((g, n) => {
+    const b = document.createElement("div"); b.className = "band";
+    b.style.left = g[0] * k + "px"; b.style.width = Math.max(2, (g[1] - g[0]) * k) + "px";
+    b.title = "click to remove"; b.onclick = e => { e.stopPropagation(); l.gutters.splice(n, 1); save(); render(); };
+    wrap.appendChild(b);
+  });
+  const n = PAGES.filter(p => done(labels[p.id])).length;
+  $("prog").textContent = `${i + 1} of ${PAGES.length} | labelled ${n}`;
+  $("state").innerHTML = [l.ncols ? `<span class=tag>${l.ncols} col</span>` : "", `<span class=tag>${l.gutters.length} gutter</span>`,
+    l.spread ? '<span class=tag>spread</span>' : "", l.skip ? '<span class=tag>skip</span>' : "", l.rows ? '<span class=tag>long rows</span>' : "", first !== null ? '<span class=tag>click right edge</span>' : ""].join("");
+  $("note").value = l.note || "";
+}
+img.onload = () => { const l = lab(); l.w = img.naturalWidth; l.h = img.naturalHeight; save(); render(); };
+window.onresize = render;
+
+const xnat = e => { const r = img.getBoundingClientRect(); return Math.max(0, Math.min(img.naturalWidth, (e.clientX - r.left) * img.naturalWidth / r.width)); };
+function addGutter(a, b) {
+  if (Math.abs(b - a) < 3) return;
+  lab().gutters.push([Math.round(Math.min(a, b)), Math.round(Math.max(a, b))]);
+  lab().gutters.sort((p, q) => p[0] - q[0]); save(); render();
+}
+wrap.onmousedown = e => { if (e.target === img) drag = {x: xnat(e), moved: false}; };
+window.onmousemove = e => { if (drag && Math.abs(xnat(e) - drag.x) > 8 * img.naturalWidth / img.clientWidth) drag.moved = true; };
+window.onmouseup = e => {
+  if (!drag) return; const x = xnat(e), d = drag; drag = null;
+  if (d.moved) { first = null; addGutter(d.x, x); }
+  else if (first === null) { first = x; render(); }
+  else { addGutter(first, x); first = null; }
+};
+function go(d) { first = null; i = Math.max(0, Math.min(PAGES.length - 1, i + d)); show(); }
+window.onkeydown = e => {
+  if (e.target.id === "note") { if (e.key === "Enter" || e.key === "Escape") e.target.blur(); return; }
+  const l = lab();
+  if (/^[1-9]$/.test(e.key)) { l.ncols = +e.key; l.skip = false; }
+  else if (e.key === "s") { l.spread = !l.spread; }
+  else if (e.key === "r") { l.rows = !l.rows; }
+  else if (e.key === "x") { l.skip = !l.skip; }
+  else if (e.key === "Escape") { first = null; }
+  else if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); return go(1); }
+  else if (e.key === "ArrowLeft") { return go(-1); }
+  else if (e.key === "n") { const j = PAGES.findIndex((p, k) => k > i && !done(labels[p.id])); if (j >= 0) { i = j; show(); } return; }
+  else if (e.key === "Backspace") { l.gutters.pop(); }
+  else return;
+  save(); render();
+};
+$("note").oninput = e => { lab().note = e.target.value; save(); };
+$("exp").onclick = () => {
+  const out = {saved: new Date().toISOString(), pages: PAGES.map(p => Object.assign({id: p.id, stratum: p.stratum, image: p.image}, labels[p.id] || {}))};
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], {type: "application/json"}));
+  a.download = "labels.json"; a.click();
+};
+$("imp").onclick = () => $("file").click();
+$("file").onchange = async e => {
+  const d = JSON.parse(await e.target.files[0].text()); labels = {};
+  d.pages.forEach(p => { const {id, stratum, image, ...rest} = p; if (done(rest) || rest.gutters && rest.gutters.length) labels[id] = rest; });
+  save(); show();
+};
+show();
+</script></body></html>

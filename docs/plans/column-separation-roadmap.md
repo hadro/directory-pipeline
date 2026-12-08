@@ -7,20 +7,21 @@ literature and model survey in which every external source was opened. Read
 `docs/plans/gutter-hoist-fix.md` and the end of `docs/evidence/2026-11-17-indra-lines/README.md`
 first. This plan starts where they stop.
 
-The census and anatomy scripts (`census.py`, `nobreaks.py`, `narrowprof.py`, `midpoint.py`,
-`fine.py`, `gut.py`, `anat.py`) and `census.out` are saved, **unreviewed**, in
-`docs/evidence/2026-12-06-column-census/`. The PNG renders were not kept. Their numbers are
-marked *(census, 2026-12-06)* below. Phase 0 reviews the scripts and recomputes the numbers
-from one page set. Until then, treat them as provisional. Pass bars are anchored on committed
-evidence wherever one exists.
+The census scripts are in `docs/evidence/2026-12-06-column-census/`. Phase 0 reviewed them
+on 2026-12-07 and recomputed §2.1–2.2 from one page set with `census_pages.py`, validated
+against the real aligner. Two prototype bugs changed four §2.1 rows and the x1-gap count;
+the rest reproduced. Still unreviewed: `gut.py` (the E1 hoist counts in §4.2) and
+`anat.py` (§2.5; its PNG renders were not kept). Pass bars are anchored on committed evidence
+wherever one exists. Phase 0's own results are in `docs/evidence/2026-12-07-phase0-baseline/`.
 
 ## 1. Bottom line
 
 **The next step change is in the boxes, not the gutters.** Where the column path already
 runs, it gains nothing on the gold panel: whole-page alignment 96.4%, the shipped selection
 96.1% (`docs/evidence/2026-10-17-column-alignment-panel/`). The large measured residue is
-elsewhere. Tulsa's street pages are 22.1% wrong boxes today, Tovey's published boxes 21.1%,
-and the dense Polk and Queens pages place 0–79% of their gold lines. Measured fixes already
+elsewhere. Tulsa's street pages are 22.1% wrong boxes today. Tovey's boxes are 9.0% wrong
+even re-aligned and re-bound on today's `main` (21.1% as first aligned). The dense Polk and
+Queens pages place 0–79% of their gold lines. Measured fixes already
 exist for the first two: the row join (Tulsa street pages, Surya, 15.3% → 8.3% with mask +
 join) and the Indra-first cascade (Tovey's 1.0%, Tulsa street pages 3.0%). The gutter-hoist
 fix moves about 450 lines. It matters, but less. The order:
@@ -37,22 +38,30 @@ Steps 1–4 need no Gemini and no GPU. The error budget can reorder steps 3–5.
 
 ### 2.1 How far the column path gets *(census, 2026-12-06)*
 
-`plan_columns()` outcome on 10,515 production `*_surya.json` pages (54 collections, chosen
-by `utils/collections.eval_collections`). 117 pages have no Gemini `.txt` and are not
-classified, so the table covers 10,398. The census applies Guard 1 before Guard 2, and does
-not replicate the final `_alignment_cost` choice, so "column path ran" is an upper bound on
-pages that actually ship per-column.
+`plan_columns()` outcome on 10,515 production `*_surya.json` pages (41 collections with
+Surya lines, chosen by `utils/collections.eval_collections`). Recomputed on 2026-12-07 by
+`docs/evidence/2026-12-06-column-census/census_pages.py`: every page is classified, the Gemini
+text is the one the aligner picks, and the branch agrees with the real `align_image()` on 278
+of 278 stratified pages and all 1,191 pages where the column path runs
+(`validate_census.py`). The first draft of this table came from a prototype that read the
+alphabetically first `.txt` (Apple Vision on Lain-Healy 1897, Tesseract on 39 Green Book
+pages) and tested for empty text before gutters, the reverse of the aligner. The README there
+lists every change.
 
 | outcome | pages |
 |---|---|
-| no gutter found (`column_breaks()` returns nothing) | 6,908 (66% of 10,515) |
-| column path ran | 1,190 (2-col 789, 3-col 400, 4-col 1) |
+| no gutter found (`column_breaks()` returns nothing) | 6,940 (66% of 10,515) |
+| column path ran | 1,191 (2-col 790, 3-col 400, 4-col 1) |
+| … of which `_alignment_cost` keeps the per-column result | **643** (548 ship whole-page) |
 | Guard 1 (hoisted header group > 10%) | 1,055 |
-| span check failed after a cut | 383 |
-| Guard 2 fired (Surya:Gemini line ratio ≥ 1.5) | 375 |
-| `_locate_column_start` failed | 295 |
-| other: Gemini text empty 78, `plan_columns()` None 83, no lines after filters 31 | 192 |
-| not classified: no Gemini `.txt` | 117 |
+| span check failed after a cut | 357 |
+| Guard 2 fired (Surya:Gemini line ratio ≥ 1.5) | 411 |
+| `_locate_column_start` failed | 284 |
+| other: Gemini text empty 8, `plan_columns()` None 83, no lines after filters 30 | 121 |
+| no Gemini `.txt` (incl. 39 Green Book pages with only Tesseract text) | 156 |
+
+**Per-column alignment would ship on 643 pages, 6% of production**, if every page were
+re-aligned with today's code (measured in memory). Many aligned files on disk predate it.
 
 By collection (pages: ran / Guard 1 / Guard 2 / locate fail / span fail / no gutter):
 
@@ -60,13 +69,16 @@ By collection (pages: ran / Guard 1 / Guard 2 / locate fail / span fail / no gut
 |---|---|---|---|---|---|---|---|
 | Tulsa 1921 | 834 | 4 | 186 | 58 | 61 | 14 | 510 |
 | Tulsa 1922 | 933 | 6 | 233 | 75 | 73 | 8 | 505 |
-| Green Books and related | 4,024 | 482 | 278 | 58 | 42 | 251 | 2,843 |
-| Morticians | 512 | 404 | 12 | 0 | 50 | 29 | 17 |
-| Hearne's Brooklyn | 584 | 4 | 20 | 6 | 2 | 6 | 538 |
+| Green Books and related | 4,024 | 482 | 278 | 58 | 42 | 251 | 2,831 |
+| Morticians | 520 | 404 | 12 | 0 | 50 | 29 | 17 |
+| Hearne's Brooklyn | 584 | 4 | 20 | 6 | 2 | 6 | 540 |
 | Lain's Brooklyn street | 276 | 21 | 11 | 100 | 5 | 5 | 133 |
-| Lain-Healy 1897 | 99 | 3 | 4 | 1 | 35 | 28 | 28 |
-| New Harlem Blue Book | 104 | 5 | 42 | 0 | 0 | 20 | 26 |
-| Rowell 1869 | 346 | 16 | 83 | 4 | 0 | 2 | 241 |
+| Lain-Healy 1897 | 100 | 4 | 4 | 37 | 24 | 2 | 28 |
+| New Harlem Blue Book | 104 | 5 | 42 | 0 | 0 | 20 | 35 |
+| Rowell 1869 | 378 | 16 | 83 | 4 | 0 | 2 | 241 |
+
+Rows need not sum to the page count: the other branches and pages without Gemini text are in
+`census_pages.out`.
 
 The census Guard 1 count (1,055) and the hoist evidence's 997 count different things. The
 997 are Guard 1 pages that **also** hoist a mid-page line
@@ -79,15 +91,17 @@ Guard 2 is a ratio proxy, not a diagnosis. `_PARTITION_MAX_MERGE_RATIO` = 1.5 on
 Surya:Gemini line count (`pipeline/align_ocr.py` ~863) is read as "Gemini read across the
 columns", but Surya over-segmenting a row raises the same ratio. It is separate from the
 second pass's `_MERGE_RATIO_THRESHOLD` = 1.8 (capped at `_MERGE_RATIO_MAX` = 5.0, ~line 148). No census
-of cause exists for the 375 pages.
+of cause exists for the 411 pages.
 
 ### 2.2 Gutter placement *(census, provisional)*
 
 Denominators differ by script. `midpoint.py`, `narrowprof.py` and `nobreaks.py` take pages
 with ≥ 25 lines: 9,311, of which 3,271 have a gutter and 6,040 have none. `fine.py` also
 applies the aligner's short- and margin-line filters and drops pages whose narrow-line
-profile peaks below 4, leaving 5,465 no-gutter pages. Phase 0 recomputes all of them from one
-page set.
+profile peaks below 4, leaving 5,465 no-gutter pages. Every figure below reproduces on
+2026-12-07, except the x1-gap count, which was a bug. `census_pages.out` gives each with
+its denominator, and on all 10,476 pages with lines as well. The gap-distance figures and
+`fine.py`'s count come only from the prototypes, rerun unchanged.
 
 - **The midpoint sits in ink.** Of 4,130 gutters on 3,271 pages, 3,070 are crossed at the
   valley midpoint by at least one narrow body line (under 30% of page width). 2,719 have a
@@ -103,8 +117,9 @@ page set.
 - **Upper bound on missed gutters.** 4,103 of the 5,465 `fine.py` pages have a near-empty
   gap in the central 60% once lines wider than 40% are excluded. Some are spreads, some real
   single columns. No page has been checked by eye.
-- **Two detectors disagree.** 4,019 of the 6,040 no-gutter pages still get column-major order
-  from `_legacy_reading_order`'s x1-gap detector (Tulsa 1921: 498 of 501). Nothing yet says
+- **Two detectors disagree.** 2,774 of the 6,040 no-gutter pages still get column-major order
+  from `_legacy_reading_order`'s x1-gap detector (Tulsa 1921: 492 of 501). The first draft
+  said 4,019, from a bug in the prototype `nobreaks.py`. Nothing yet says
   which one is right.
 - **Hoist harm** (`docs/evidence/2026-09-22-gutter-hoist/`, committed): 1,676 pages hoist
   7,346 mid-page lines. A naive "keep in column" counterfactual gives 450 of them back their
@@ -160,9 +175,14 @@ PR #15 binder):
   (display ads).
 - Green Books: Surya 90.3% good boxes (1.7% wrong), 91.1% with **mask + join**. The cascade
   reaches 88.8%. What is left is partial boxes.
-- Breweries: Tovey's published boxes are 21.1% wrong, 8.6% after re-alignment on `main`, and
-  1.0% with Indra. Tovey's is Surya's under-segmentation case, and the judge scores its tall
-  boxes leniently. The join does nothing here: +0.2 points good (`entries_brewers_join.txt`).
+- Breweries: Tovey's boxes were 21.1% wrong as first aligned. Its aligned JSON was re-aligned
+  on `main` on 2026-11-18, and the brewery-guides site was re-bound in place from it. The
+  local entries were not re-bound, so the local disk now scores 14.5% wrong with 3,759
+  entries unplaced. Re-aligned **and** re-bound in a scratch copy: 9.0% (1,568 of 17,489).
+  Surya bound in memory: 8.6%. Indra: 1.0%
+  (`docs/evidence/2026-12-07-phase0-baseline/brewery-realign/`). Tovey's is Surya's
+  under-segmentation case, and the judge scores its tall boxes leniently. The join does
+  nothing here: +0.2 points good (`entries_brewers_join.txt`).
 - **The join can hurt a misaligned dense page.** polk1925 under Indra goes from 25 of 31 gold
   rows to 1 with the join, because the join moved the drift onto the gold rows. Surya's
   polk1925 under the join was not reported.
@@ -246,10 +266,13 @@ regenerations. Any republish in §5 has to clear that decision first.
 **N1. Baseline instruments and an error budget.** Commit the census (§2.1–2.2) and reconcile
 its denominators. Run `tools/indra_lines.py` (about 1 s/page on CPU) on every collection a
 pass bar names: `entry_placement.py` scores only pages that have Surya lines, an Indra mirror
-file and Gemini text (`compare_detectors.eligible_pages()`). Mirrors exist today for the NY
-gold volumes, Tulsa 1921 (`_indra_lines_2048`), the Green Books and the brewery volumes
-(`_indra_lines_2048_nosplit`), and not for Tulsa 1922, morticians, Lain street, Rowell,
-Hearne's Brooklyn or Harlem. Then build the **error budget**: `entry_placement.py` wrong +
+file and Gemini text (`compare_detectors.eligible_pages()`). *Done 2026-12-08:* every one of
+the 10,515 census pages now has a mirror in `output/_indra_lines_2048_nosplit/`. But 8
+collections (1,377 census pages: Hearne's Brooklyn 584, Lain street 276, Miller's 258, Harlem
+104, the cycling-clubs handbook 104, Arkansas 27, the classified directory 20, the NY Herald 4)
+have no `*_entries.json`. They hold 120 of the 411 Guard 2 pages, and no entry-level judge can
+see them. For those, the judges are `compare_detectors.py`, the no-gold check and the Phase 0
+labels, unless NER is run on them (a Q1 spend item). Then build the **error budget**: `entry_placement.py` wrong +
 weak + unplaced entries, per collection, per census branch and per tall-box flag. Phases are
 ranked by recoverable entries, not by how often a branch fires. Freeze the no-gold fixture
 (`box_vs_surya.py` on about 150 non-panel Tulsa pages, per-page disagreement buckets).
@@ -263,7 +286,9 @@ join-only falls short of mask + join on Tulsa, ship the join with the body-size 
 Indra (25 of 31 → 1), so the dense pages are in the judge.
 
 **N3. Re-align the brewery collections on `main` into a scratch copy.** No code and no Gemini
-calls. On Tovey's it takes wrong boxes from 21.1% to 8.6%. This is a baseline measurement,
+calls. *Done 2026-12-08:* re-aligned and re-bound, Tovey's is 9.0% wrong (1,568 of 17,489;
+the bar of ≤ 9% passes by 6 entries) and the Brewers' Guide 3.0% (5.4% on disk). Today's
+`main` reproduces Tovey's 2026-11-18 aligned files exactly (858 of 858). This is a baseline measurement,
 not a publish. The brewery-guides site has hand fixes, and the aligner will change again in
 Phases 1 and 3, so publish and re-bind once, after the last aligner change ships (Q6; the
 Indra README says the same: "Do it once, after any aligner change that ships").
@@ -322,7 +347,8 @@ means `entry_placement.py`'s wrong and weak bands together.
   that change, no collection's wrong-box rate up more than 0.3 points, and the 43-line set the
   naive counterfactual broke not worse. Residual `mid_lines` is a secondary check, since
   `hoist_harm.py` scores noisily (0.6).
-- The prototype (`gut.py`, 150 pages per collection, fixed seed) changed **hoist counts, not
+- The prototype (`gut.py`, 150 pages per collection, fixed seed; reviewed in Phase 0 but not
+  rerun, and it builds plans from unfiltered lines, so they are not the aligner's) changed **hoist counts, not
   placement**: Green Book 367 → 145, Go Guide 439 → 276, Lain 1897 457 → 310, Tulsa 1921
   1,098 → 880, woods 361 → 292; Guard 1 trips on Green Book 10 → 4; pages planned as
   multi-column unchanged. Binding was not measured. These numbers do not rank arm 2 ahead of
@@ -393,7 +419,7 @@ means `entry_placement.py`'s wrong and weak bands together.
   Green Books.
 
 **E6. Guard 2: split merged Gemini rows instead of reverting.**
-- **Prerequisite, with a stop condition:** a census of cause on the 375 Guard 2 pages: Gemini
+- **Prerequisite, with a stop condition:** a census of cause on the 411 Guard 2 pages: Gemini
   read across the columns, or Surya over-segmented a row. Stop if fewer than half are
   cross-column reads.
 - Mechanism: align row-major, then cut each Gemini line into per-column segments by matching
@@ -407,7 +433,7 @@ means `entry_placement.py`'s wrong and weak bands together.
   street (100 Guard 2 pages) and Tulsa 1922 separately.
 
 **E7. Span-check failures: cause census, then a band split.**
-- 383 pages fail the span check after a cut, 251 of them in the Green Books, the largest
+- 357 pages fail the span check after a cut, 251 of them in the Green Books, the largest
   non-trivial bucket in the largest collection, and nothing explains it yet.
 - First a cause census on the 251: the column count changes under a heading (a band), a picture
   or map, a spread, or a bad cut. If bands dominate, promote a minimal band split: cut the page
@@ -615,6 +641,32 @@ judge's idea of what is printed along with the treatment.
   every scored entry once.
 - **Cost:** CPU only, plus about an hour of labelling (estimate).
 - **Rollback:** none needed; nothing in production changes.
+- **Status (2026-12-08): done except the labels.** Results and commands:
+  `docs/evidence/2026-12-07-phase0-baseline/README.md`.
+  - Census recomputed and validated (§2.1–2.2 updated).
+  - Indra mirrors for all 10,515 census pages.
+  - The error budget, on 341,515 entries: 37,278 (10.9%) under today's `main`, against
+    63,964 (18.7%) for the boxes on disk.
+  - The fixture was rebuilt on pages where the gutter hoist fires, 173 pages across Tulsa,
+    the Green Books and Morticians, rather than random Tulsa pages, because Tulsa holds only
+    59 of the 450 lines option A would fix.
+  - N3: Tovey's re-bound is 8.97%, so the bar passes by 6 entries.
+  - The label page (175 pages, with Guard 2 and locate-fail strata added) is built and tested.
+    It waits on Q2.
+  - Found on the way: `tools/patch_canvas_fragments.py` keeps a refused entry's old box (375
+    stale boxes on Tovey's). Local Tovey's entries were never re-bound after the 2026-11-18
+    re-align.
+- **What the budget says about the order.** By the measured arms, Phase 1 nets +4,439 entries
+  and Phase 2 +9,445 (+15,099 with the join). But **re-aligning and re-binding every
+  collection with today's `main` is worth 26,686**, more than both, and needs only the
+  `patch_canvas_fragments.py` fix. That belongs in Phase 6. Upper bounds for Phases 3–4
+  overlap, and are in `budget/README.md`. Most of the budget (53.5%) sits on no-gutter pages,
+  which no gutter phase touches directly.
+- **Which objective governs.** A phase's pass bar uses the good share and wrong + weak among
+  placed entries. The budget (wrong + weak + unplaced) sizes and ranks. That follows the
+  binder's rule that a confidently wrong box is worse than none (CLAUDE.md, "Entry binding").
+  The two disagree only on the cascade on the Green Books, where it places more entries in
+  narrower boxes.
 
 ### Phase 1: split rows (N2)
 
@@ -625,9 +677,19 @@ judge's idea of what is printed along with the treatment.
 - **Judge:** `entry_placement.py` (Tulsa street pages, Green Books, breweries, polk1917,
   polk1925, polk1933bk); `gold_panel.py`; a spot check on Guard 2 pages for joins across a
   gutter.
-- **Pass bar (provisional until the join-only run):** Tulsa street pages ≤ 9% wrong. Green
-  Books ≥ 90.3% good and ≤ 1.7% wrong (today's unmasked baseline; 91.1% is mask + join).
-  Gold ≥ 96.3%. Breweries within ±0.5 points. No dense page loses gold rows.
+- **Pass bar:** Tulsa street pages ≤ 9% wrong, as a share of placed entries. Green Books ≥
+  90.3% good and ≤ 1.7% wrong (today's unmasked baseline; 91.1% is mask + join). Gold ≥ 96.3%.
+  Breweries within ±0.5 points. No dense page loses gold rows.
+- **Join-only, measured in Phase 0** (`surya_join` in the error budget, in memory):
+  - Tulsa street pages: 15.8% → **7.9%** wrong, so the bar is met. That beats mask + join
+    (8.3%), so **the mask need not ship with the join**.
+  - Green Books: 90.8% good, 1.5% wrong, so the bar is met.
+  - Overall: wrong + weak among placed falls from 8.7% to 7.3%, and good rises from 76.9% to
+    78.6%.
+  - Not yet run: the gold panel and the dense pages (`gold_panel.py --join-rows`), and the
+    per-volume brewery check. One Tovey's volume, 1c3611d0, goes from 11.3% to 11.9% wrong.
+  - "22.1%" is the published boxes' wrong share over **all** street entries (4,835 of 21,902).
+    Its run was never committed (`budget/README.md`).
 - **Cost:** CPU.
 - **Rollback:** flag off.
 
@@ -640,7 +702,9 @@ judge's idea of what is printed along with the treatment.
   out of the evidence folder, `main.py` stage wiring.
 - **Judge:** `entry_placement.py` per collection, against the Indra README's bar; `gold_panel.py`.
 - **Pass bar:** per collection, wrong + weak no worse than Surya after Phase 1, and better on
-  at least one of Tulsa street pages or Tovey's.
+  at least one of Tulsa street pages or Tovey's. The good share must not fall either.
+  In Phase 0 the cascade lowered it on the Green Books (90.3% → 87.1%) even as it cut their
+  budget, which is why they stay on Surya.
 - **Cost:** CPU (Indra 0.6–0.9 s/page) plus Surya on fallback pages.
 - **Rollback:** per-collection setting back to Surya.
 
@@ -686,7 +750,15 @@ split, E8 Go Guide spreads.
 
 ### Phase 6: publish, then only if a residue remains
 
-- **Publish once:** re-align and re-bind the published collections on the final `main`. Patch
+- **First, fix `tools/patch_canvas_fragments.py`'s refusal branch.** It must reset a refused
+  entry to the bare canvas URI and write `unplaced_entries`, as `extract_entries.py` does, and
+  needs a test that starts from a stale `#xywh` box. Without it, a re-bind keeps every
+  refused entry's old box: 375 on Tovey's. Details in
+  `docs/evidence/2026-12-07-phase0-baseline/brewery-realign/binder_gap.md`. Check whether the
+  brewery-guides site's 2026-11-22 re-bind (`c2116d1`) left stale boxes the same way.
+- **Publish once:** re-align and re-bind the published collections on the final `main`. Phase
+  0 measured this step alone at 26,686 fewer budget entries across the scored collections,
+  more than any phase. If the later phases stall, consider doing it early. Patch
   the brewery-guides site in place. Republishing green-books first needs a call on the open
   decision in `alignment-audit-2026-09-04.md` (green-books branch `alignment-rebind-csvs`),
   whose last measurement was +52 placements for about 12,800 thumbnail regenerations (Q6).
@@ -706,7 +778,7 @@ split, E8 Go Guide spreads.
 | Inversion harness (`docs/evidence/2026-09-04-column-selection-criterion/`) | Column path vs whole-page order | 12% gap rule sees one column on 27 of 80 Tulsa 1922 pages. Circular when it is also the selector. |
 | `tools/audit_entry_bindings.py` | Refusals, `text_zero` | Compares against the Gemini text at the box, so a box on the wrong printed line passes. |
 | `compare_detectors.py` | Clean / borderline / failing pages per detector | On Tulsa the same check both picks and judges. |
-| Census (Phase 0) | Which `plan_columns()` branch each page takes | Not placement. Does not replicate the `_alignment_cost` pick. |
+| Census (Phase 0) | Which `plan_columns()` branch each page takes | Not placement. `validate_census.py` measures the `_alignment_cost` pick in memory (643 of 1,191), not what is on disk. Branches come from Surya lines, so a collection switched to the cascade (Phase 2) needs its census re-run on the mirror lines before Phases 3–4 are re-ranked. |
 | Error budget (Phase 0) | Where the wrong, weak and unplaced entries are, by collection and branch | Inherits `entry_placement.py`'s blind spots and its mirror requirement. |
 | Column labels (Phase 0) | Is the gutter in the right place, is the column count right, how often does a single-column page get a false gutter? | Gutter x only; says nothing about boxes. |
 | historical-ocr-eval: tresp%, fit%, `box_truth.py`, `detection_recall.py` | Trespass, box fit, unbiased region truth, missed lines | 10-region pilot. Surya detection recall never counted. |
@@ -717,7 +789,8 @@ or higher. Start with the cheap labels; box lines by hand only if a later arm ne
 1. **Column labels, Phase 0 (about an hour, estimate).** Column count and gutter x-intervals on
    about 150 thumbnails, stratified across: no gutter found, narrow-profile-only gutter,
    x1-gap disagreement, Guard 1, span fail, and about 30 dense 4–6-column pages (polk1917,
-   polk1925, queens1933, polk1933bk, Trow). This answers which gutter detector is right,
+   polk1925, queens1933, polk1933bk, Trow; queens1933 has no Surya lines yet, and only 42
+   dense-volume pages have them, so the dense stratum is drawn from those). This answers which gutter detector is right,
    measures false gutters on single-column pages, and serves as E1's 60-page column-count check.
 2. **Column order from labels plus existing text.** Add `column_idx` (the label's interval that
    contains each gold box) and `order_in_col` (the gold transcription order, spot-checked) to
