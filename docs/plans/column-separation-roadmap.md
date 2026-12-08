@@ -1,6 +1,6 @@
 # Column separation and line placement: roadmap
 
-**Created 2026-12-06.** This is a plan only. Nothing in it is implemented. It brings together
+**Created 2026-12-06.** This is a plan. No pipeline code in it is implemented yet. Phase 0, which is evidence only, is done except the labels (2026-12-08). It brings together
 a read-only census of the 10,515 production `*_surya.json` pages, a page-anatomy pass over 15
 rendered pages, a sweep of this repo's plans and evidence and of the sibling repos, and a
 literature and model survey in which every external source was opened. Read
@@ -277,8 +277,9 @@ weak + unplaced entries, per collection, per census branch and per tall-box flag
 ranked by recoverable entries, not by how often a branch fires. Freeze the no-gold fixture
 (`box_vs_surya.py` on about 150 non-panel Tulsa pages, per-page disagreement buckets).
 
-**N2. Port `join_rows` into the production aligner.** Call it in `align_image()` after
-`filter_short_lines()`/`filter_margin_lines()` (~line 1468), behind a flag. **Measure it
+**N2. Port `join_rows` into the production aligner.** Call it in `align_image()` before
+`filter_short_lines()`/`filter_margin_lines()` (~line 1468), which is where the measured arm
+joins (`common.py` `prepare()`), behind a flag. **Measure it
 without the mask first**, on Tulsa street pages and the Green Books: every Tulsa and Green
 Book number in hand is mask + join. Then set the pass bars from the join-only result. If
 join-only falls short of mask + join on Tulsa, ship the join with the body-size mask variant
@@ -673,7 +674,11 @@ judge's idea of what is printed along with the treatment.
 - **Change:** `join_rows` in production behind a flag. First run join-only (mask off) on Tulsa
   street pages, the Green Books, the breweries, the gold panel and the dense pages; decide from
   that whether the body-size mask goes with it.
-- **Files:** a small util module or `align_ocr.py` near line 1468, plus tests.
+- **Files:** a small `utils/` module that the evidence `common.py` also imports, called in
+  `align_image()` **before** `filter_short_lines()` (~line 1468), as the measured arm does,
+  with the Gemini-text parse hoisted above it. Add a `--join-rows` flag, default off, plus
+  tests. `join_rows` needs the page's Gemini lines, which `align_image()` parses only after
+`plan_columns()` today, so that parse moves up.
 - **Judge:** `entry_placement.py` (Tulsa street pages, Green Books, breweries, polk1917,
   polk1925, polk1933bk); `gold_panel.py`; a spot check on Guard 2 pages for joins across a
   gutter.

@@ -68,7 +68,11 @@ entries. Under today's `main` 10.9% are wrong, weak or unplaced. **The boxes on 
 18.7%**, so re-aligning and re-binding on today's code is worth more than any new phase. The
 join alone meets Phase 1's bars, with no picture mask needed. Per-column alignment ships on
 only 643 of 10,515 pages. Indra mirrors now exist for every census page
-(`output/_indra_lines_2048_nosplit/`).
+(`output/_indra_lines_2048_nosplit/`). **To resume this work, start with
+`docs/session-handoff-2026-12-08.md`** (gitignored, so it exists on Josh's machine only;
+elsewhere, use the roadmap's Phase 0 Status block): the next tasks in order, the decisions waiting on
+Josh, the local-only state and how to regenerate it, and the traps. Pipeline-code changes
+from this roadmap go on their own branch off `main`, not on the roadmap branch.
 
 ## Evaluation: TypeSafe AI's Jev
 
