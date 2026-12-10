@@ -10,6 +10,26 @@ A strategy doc for replacing the Gemini OCR/NER steps with local open models (Ch
 
 A tiered review of what to borrow from [`UNDP-Serbia/lorya_`](https://github.com/UNDP-Serbia/lorya_) — a full-stack OCR platform (React/NestJS/Postgres + Python) for historical Serbian newspapers — lives at `docs/plans/lorya-comparison.md` (created 2026-09-15). Highest-value items: YOLOv8+DocLayNet layout detection as the missing `detect_sections` producer, crop-to-region before OCR, LiteLLM as a backend abstraction, a canonical JSON stdout envelope per stage, and an append-only `runs.jsonl` for provenance. Also lists where this repo is ahead and should not converge. Read it before starting section-detection or local-model work.
 
+## Design review: the two-pass guard and model independence
+
+An adversarial review of the pipeline's design against the goal of a modular toolkit that
+is not tied to Gemini or any other model lives at `docs/plans/design-review.md`
+(created 2026-12-09). It covers what the two-pass OCR guard actually checks, where Gemini
+sits in the file contract, how OCR-D, PAGE, ALTO and recent tools handle the same
+problems, three options for the future, and a staged migration. **Bottom line: the second
+pass supplies boxes but never checks text.** The aligner pairs lines that disagree, then
+discards Surya's reading. Unboxed Gemini lines still reach NER, and printed lines Gemini
+skipped are dropped without a record. The default `pipeline run` has no second pass at
+all. Gemini is in the data contract: `gemini_text`, nine filename patterns that require a
+`gemini` prefix, and `google-genai` as a core dependency. The recommendation is to build
+verification first, in this repo: a model-free verifier, run in shadow on files already on
+disk, whose measured rates decide how much contract and packaging work follows. It also
+names two live bugs, in `pipeline/iiif/export_annotations.py` and in the explorer's
+re-binder, with cheap fixes. It cites `path:line` against PR #17's branch, so its roadmap
+and Phase 0 references resolve once that merges. Nothing in it is decided. Read it before
+changing alignment, artifact filenames or the `gemini_text` key, or before adding an OCR or
+NER backend.
+
 ## Planned work: automatic section detection
 
 A phased implementation plan for a `detect_sections` stage — auto-drafts `sections.txt` for multi-section city directories (alphabetical / street / classified / frontmatter) so per-section NER prompts route correctly — lives at `docs/plans/section-detection-plan.md` (created 2026-06-15). The consumer side (`utils/section_utils.py` + `extract_entries.py`) already exists; only the producer is missing. Read it before starting section-detection work; best implemented locally where the gitignored `output/` data is on disk.
