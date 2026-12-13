@@ -1,0 +1,42 @@
+{'single_nobreaks': 6908, 'guard1': 1055, 'column_ran': 1190, 'span_fail': 383, 'guard2': 375, 'locate_fail': 295, 'nogem': 78, 'single_notsubstantial': 83, 'empty': 31}
+{'guard1': {2: 916, 3: 128, 4: 10, 5: 1}, 'column_ran': {2: 789, 3: 400, 4: 1}, 'span_fail': {2: 337, 4: 3, 3: 43}, 'guard2': {3: 53, 6: 2, 2: 304, 4: 11, 5: 5}, 'locate_fail': {2: 224, 3: 64, 4: 7}}
+green_books_and_related                        4024 column_ran=482 empty=9 guard1=278 guard2=58 locate_fail=42 nogem=26 single_nobreaks=2843 single_notsubstantial=35 span_fail=251
+tulsa_1922                                      933 column_ran=6 guard1=233 guard2=75 locate_fail=73 single_nobreaks=505 single_notsubstantial=33 span_fail=8
+tulsa_1921                                      834 column_ran=4 guard1=186 guard2=58 locate_fail=61 single_nobreaks=510 single_notsubstantial=1 span_fail=14
+hearnes_brooklyn_city_directory_for_hearnesbr   584 column_ran=4 empty=4 guard1=20 guard2=6 locate_fail=2 nogem=2 single_nobreaks=538 single_notsubstantial=2 span_fail=6
+the_national_directory_of_morticians_national   512 column_ran=404 guard1=12 locate_fail=50 single_nobreaks=17 span_fail=29
+1869_geo_p_rowell_and_co_s_american_news_sn82   346 column_ran=16 guard1=83 guard2=4 single_nobreaks=241 span_fail=2
+woods_directory_73644404                        283 column_ran=80 empty=6 guard1=21 guard2=4 locate_fail=1 nogem=20 single_nobreaks=147 span_fail=4
+lain_s_brooklyn_street_directory_and_buy_ldpd   276 column_ran=21 guard1=11 guard2=100 locate_fail=5 single_nobreaks=133 single_notsubstantial=1 span_fail=5
+miller_s_new_york_as_it_is_or_stranger_s_1601   216 guard1=7 guard2=11 single_nobreaks=197 single_notsubstantial=1
+brewers_guide_for_the_united_states_cana_bd04   184 guard1=8 guard2=5 locate_fail=1 single_nobreaks=169 single_notsubstantial=1
+directory_of_the_grand_and_subordinate_l_7417   145 empty=3 guard1=2 nogem=7 single_nobreaks=133
+brewers_guide_for_the_united_states_cana_c861   132 column_ran=1 guard1=7 guard2=2 locate_fail=1 single_nobreaks=121
+hand_book_of_cycling_clubs_in_the_city_o_4204   104 column_ran=13 empty=4 guard1=20 guard2=1 locate_fail=2 single_nobreaks=64
+new_harlem_blue_book_e8de8ea0                   104 column_ran=5 guard1=42 nogem=11 single_nobreaks=26 span_fail=20
+lain_healy_s_brooklyn_directory_for_the_1897B    99 column_ran=3 guard1=4 guard2=1 locate_fail=35 single_nobreaks=28 span_fail=28
+the_new_york_directory_for_1786_containi_9620    93 column_ran=2 guard1=3 nogem=1 single_nobreaks=87
+tovey_s_official_brewers_and_maltsters_d_08b2    92 column_ran=1 empty=2 guard1=6 guard2=5 locate_fail=1 single_nobreaks=77
+tovey_s_official_brewers_and_maltsters_d_4b91    92 guard1=3 guard2=4 single_nobreaks=84 single_notsubstantial=1
+tovey_s_official_brewers_and_maltsters_d_5a84    90 guard1=9 guard2=2 locate_fail=2 single_nobreaks=77
+tovey_s_official_brewers_and_maltsters_d_2726    88 guard1=6 guard2=4 locate_fail=2 single_nobreaks=75 span_fail=1
+tovey_s_official_brewers_and_maltsters_d_4f96    88 column_ran=1 guard1=4 guard2=2 locate_fail=2 single_nobreaks=79
+greenbook:88                                     87 guard1=2 guard2=1 locate_fail=1 single_nobreaks=82 span_fail=1
+tovey_s_official_brewers_and_maltsters_d_59b1    86 empty=3 guard1=6 guard2=8 locate_fail=1 single_nobreaks=68
+b4affe50-7ca3-013f-af86-0242ac110002             84 guard1=2 single_nobreaks=79 single_notsubstantial=3
+tovey_s_official_brewers_and_maltsters_d_e0d4    84 guard1=3 guard2=4 locate_fail=3 single_nobreaks=73 span_fail=1
+the_negro_motorist_green_book_2016298176         83 column_ran=48 guard1=4 single_nobreaks=23 span_fail=8
+tovey_s_official_brewers_and_maltsters_d_1c36    80 guard1=5 guard2=4 locate_fail=1 single_nobreaks=70
+tovey_s_official_brewers_and_maltsters_d_e432    80 column_ran=1 guard1=3 guard2=2 locate_fail=1 single_nobreaks=72 span_fail=1
+tovey_s_official_brewers_and_maltsters_d_1303    78 guard1=8 guard2=3 single_nobreaks=67
+gazetteer_of_surface_waters_of_iowa_unk820325    68 guard1=4 guard2=1 nogem=1 single_nobreaks=62
+afro-american-travel-guide-1954                  52 column_ran=2 guard1=7 single_nobreaks=41 span_fail=2
+hodges_new_york_city_nurses_directory_19_1011    52 guard1=12 nogem=1 single_nobreaks=35 single_notsubstantial=4
+afro-american-travel-guide-1958                  48 column_ran=27 guard1=5 locate_fail=2 single_nobreaks=14
+afro-american-travel-guide-1957                  46 column_ran=25 guard1=7 locate_fail=3 single_nobreaks=10 span_fail=1
+afro-american-travel-guide-1956                  40 column_ran=28 guard1=5 locate_fail=1 single_nobreaks=5 span_fail=1
+broadway_in_1851_broadwayin185100dogg            36 column_ran=16 guard1=12 single_nobreaks=8
+arkansas_white_pages_and_yellow_pages_ca_uste    27 guard1=1 locate_fail=1 nogem=6 single_nobreaks=18 single_notsubstantial=1
+louisburg_franklinton_wake_forest_phone_louis    20 guard1=2 guard2=1 locate_fail=1 single_nobreaks=16
+the_classified_directory_of_negro_busine_clas    20 guard1=2 guard2=5 nogem=3 single_nobreaks=10
+london-1841-booksellers                           4 single_nobreaks=4

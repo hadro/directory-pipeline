@@ -1,0 +1,26 @@
+232 pages, 6175 entries with identity words. Cascade took Surya on 13 pages.
+Wiring: 10221 of 10221 lines of the in-memory Surya alignment are in the aligned JSON on disk.
+
+Shares of placed entries:
+                placed     good  partial     weak    wrong     tall  unplaced
+published         6093    78.0%    17.6%     1.4%     3.0%     0.0%        82
+surya             6059    78.2%    17.7%     1.4%     2.7%     0.0%       116
+surya_nofloor     6078    76.7%    17.0%     1.3%     5.0%     0.0%        97
+indra_nofloor     6092    80.1%    18.2%     1.4%     0.3%     0.0%        83
+cascade           6087    79.8%    18.2%     1.4%     0.6%     0.0%        88
+
+published against surya, wrong+weak entries per page: pages better 0 (0 entries), worse 11 (17 entries)
+  most improved: 
+  most worsened: 0022_5128866.jpg (0->3), 0116_5128960.jpg (0->2), 0074_5128918.jpg (0->2), 0025_5128869.jpg (2->4), 0118_5143042.jpg (0->2)
+
+surya_nofloor against surya, wrong+weak entries per page: pages better 3 (4 entries), worse 75 (141 entries)
+  most improved: 0078_5128922.jpg (4->2), 0070_5128914.jpg (1->0), 0087_5128931.jpg (10->9)
+  most worsened: 0021_5142945.jpg (4->10), 0090_5128934.jpg (0->5), 0089_5128933.jpg (0->5), 0039_5128883.jpg (4->9), 0052_5142976.jpg (1->6)
+
+indra_nofloor against surya, wrong+weak entries per page: pages better 86 (157 entries), worse 11 (12 entries)
+  most improved: 0087_5128931.jpg (10->1), 0023_5142947.jpg (4->0), 0040_5142964.jpg (4->0), 0084_5143008.jpg (4->0), 0065_5128909.jpg (4->0)
+  most worsened: 0108_5128952.jpg (0->2), 0117_5128961.jpg (0->1), 0111_5128955.jpg (0->1), 0107_5128951.jpg (0->1), 0099_5128943.jpg (0->1)
+
+cascade against surya, wrong+weak entries per page: pages better 82 (148 entries), worse 16 (20 entries)
+  most improved: 0087_5128931.jpg (10->1), 0023_5142947.jpg (4->0), 0040_5142964.jpg (4->0), 0084_5143008.jpg (4->0), 0065_5128909.jpg (4->0)
+  most worsened: 0074_5142998.jpg (0->4), 0108_5128952.jpg (0->2), 0117_5128961.jpg (0->1), 0111_5128955.jpg (0->1), 0107_5128951.jpg (0->1)

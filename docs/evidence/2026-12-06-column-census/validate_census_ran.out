@@ -1,0 +1,13 @@
+# Branch check: 1191 pages, up to 99999 per branch (seed 0)
+
+  census        real aligner  pages
+  ran           ran            1191
+
+  ran pages, _alignment_cost keeps: {'per-column': 643, 'whole-page': 548}
+  1191 rows -> ran_pick.csv
+
+# Text choice: chosen model has a *_aligned.json beside the page
+  10,353 of 10,359 classified pages; without: 6
+
+# x1gap_column_major vs the real _legacy_reading_order output (band ever decreases)
+  (census, band decreases): {(0, 0): 3960, (1, 0): 52, (1, 1): 6464} over 10,476 pages with lines

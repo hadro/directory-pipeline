@@ -50,6 +50,30 @@ width-aware line floor (merged, PR #14), and the row join
 The published brewery boxes predate today's aligner: re-aligning on `main` alone takes
 Tovey's from 21% wrong to 9%.
 
+## Planned work: column separation and line placement roadmap
+
+A research-backed, phased plan for the next step change in column separation and
+entry→line placement lives at `docs/plans/column-separation-roadmap.md` (created
+2026-12-06). It combines a census of which `plan_columns()` branch the 10,515 production
+pages take, a page-image pass, the repo's own plans and evidence, and a cited literature
+and model survey. **Bottom line: the next gain is in the boxes, not the gutters.** In order:
+an error budget; `join_rows` into production; the Indra cascade per collection (not on the
+Green Books); then gutter-hoist option A and a gutter bake-off; dense-page fixes; and only
+then paid Gemini pilots (column markers, tiles, `box_2d`). Read the plan before any column,
+gutter, line-detector or binder work.
+
+**Phase 0 (the baseline) is done except the column labels** (results:
+`docs/evidence/2026-12-07-phase0-baseline/`, 2026-12-08). The error budget scores 341,515
+entries. Under today's `main` 10.9% are wrong, weak or unplaced. **The boxes on disk score
+18.7%**, so re-aligning and re-binding on today's code is worth more than any new phase. The
+join alone meets Phase 1's bars, with no picture mask needed. Per-column alignment ships on
+only 643 of 10,515 pages. Indra mirrors now exist for every census page
+(`output/_indra_lines_2048_nosplit/`). **To resume this work, start with
+`docs/session-handoff-2026-12-08.md`** (gitignored, so it exists on Josh's machine only;
+elsewhere, use the roadmap's Phase 0 Status block): the next tasks in order, the decisions waiting on
+Josh, the local-only state and how to regenerate it, and the traps. Pipeline-code changes
+from this roadmap go on their own branch off `main`, not on the roadmap branch.
+
 ## Evaluation: TypeSafe AI's Jev
 
 An assessment of [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) — TypeSafe AI's non-generative "System One" model (launched 2026-09-15) that returns calibrated typed decisions (`Noul` / `Choice` / `Score`) instead of text — lives at `docs/plans/jev-evaluation.md` (created 2026-09-20). **Bottom line: Jev cannot do NER or OCR** (it does not generate text, and rejects unconstrained string fields), so it is not a replacement for `extract_entries.py`, the sibling repo's Qwen fine-tune, or anything in the Hugging Face plan. It *is* a candidate for the routing/gating layer: non-entry rejection before NER, `detect_sections` Phase 5 boundary adjudication, and the `_INFER_RULES` category residue. Read it before evaluating any classification-only model backend; nothing is committed to, and the doc proposes one measured shadow run before any wiring.
@@ -225,6 +249,12 @@ guess — a confidently wrong box is the failure this exists to prevent. Refusal
 `unplaced_entries` in each page's `*_entries.json`; collate them with
 `tools/collate_review_queue.py`.
 
+**`tools/patch_canvas_fragments.py` does not follow that rule yet.** A refused entry keeps
+whatever `canvas_fragment` it had ("Leave whatever is there"), and no `unplaced_entries` is
+written. After a re-align those are stale boxes: 375 on Tovey's, most of them wrong.
+`extract_entries.py` resets them to the bare canvas URI. Fix the tool before re-binding
+anything on disk: `docs/evidence/2026-12-07-phase0-baseline/brewery-realign/binder_gap.md`.
+
 `tools/audit_entry_bindings.py` measures placement without ground truth and is the
 before/after checkpoint for any change to alignment or binding. **Coverage is not
 placement** — that distinction cost this project several wrong conclusions; unmatched-rate
@@ -240,7 +270,8 @@ refused all 21,902 of those entries. `street_name` is now never identity, and a 
 `surname` + `given_name` binds by the full name. Re-binding Tulsa is safe again.
 
 Cross-repo handoff for the 2026-09-04 audit and the outstanding policy decision:
-`../green-books/docs/alignment-audit-2026-09-04.md`.
+`../green-books/docs/alignment-audit-2026-09-04.md`. That file is on green-books branch
+`alignment-rebind-csvs`, not on `main`.
 
 ## Supported sources
 

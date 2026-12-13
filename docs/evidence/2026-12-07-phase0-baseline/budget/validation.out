@@ -1,0 +1,31 @@
+# ./.venv/bin/python docs/evidence/2026-12-07-phase0-baseline/budget/validate_budget.py output/_phase0/budget/*.csv --gb-first output/_phase0/budget_validation/gb_first.csv
+
+columns: entries, placed, good, partial, weak, wrong (shares of placed), tall, unplaced
+
+Breweries, surya
+  committed surya           24142 entries  23399  68.4%  19.7%  4.9%  7.1%  4.8%  743
+  ours      surya           24142 entries  23399  68.4%  19.7%  4.9%  7.1%  4.8%  743
+Breweries, published
+  committed published       24142 entries  23293  56.5%  19.1%  7.4%  17.0%  7.7%  849
+  ours      published       24142 entries  20262  60.1%  20.8%  7.3%  11.8%  4.5%  3880
+  ours, brewers_guide_* published:    6175 entries  6054  75.5%  16.7%  2.4%  5.4%  0.0%  121
+  ours, tovey_s_* published:   17967 entries  14208  53.5%  22.6%  9.3%  14.5%  6.4%  3759
+Tulsa 1921, baseline
+  committed surya_nofloor   69843 entries  48316  63.0%  28.2%  4.1%  4.6%  1.8%  21527
+  ours      surya           69843 entries  68206  68.4%  20.7%  3.0%  7.9%  1.6%  1637
+  ours without street_name entries (21902 removed):
+            surya           47941 entries  47875  62.9%  28.5%  4.1%  4.5%  1.8%  66
+  committed cascade:          69843 entries  48338  61.9%  30.4%  4.0%  3.6%  1.3%  21505
+  ours without street_name entries:
+            cascade         47941 entries  47896  61.7%  30.7%  4.1%  3.6%  1.3%  45
+  ours, street_name entries only:
+            surya           21902 entries  20331  81.4%  2.6%  0.2%  15.8%  1.1%  1571
+Green Books, baseline (published NER model)
+  committed surya_nofloor  106792 entries  103267  90.3%  6.5%  1.5%  1.7%  0.9%  3525
+  ours      surya          106670 entries  103222  90.3%  6.5%  1.5%  1.7%  0.9%  3448
+Green Books, surya, first entries file by name on 5 volumes
+  committed surya_nofloor  106792 entries  103267  90.3%  6.5%  1.5%  1.7%  0.9%  3525
+  ours      surya          106792 entries  103267  90.3%  6.5%  1.5%  1.7%  0.9%  3525
+Green Books, cascade, first entries file by name on 5 volumes
+  committed cascade        106792 entries  104634  87.1%  9.4%  1.7%  1.8%  0.2%  2158
+  ours      cascade        106792 entries  104634  87.1%  9.4%  1.7%  1.8%  0.2%  2158

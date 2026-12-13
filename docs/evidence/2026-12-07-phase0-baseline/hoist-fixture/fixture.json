@@ -1,0 +1,3635 @@
+[
+ {
+  "page": "green_books_and_related/go_guide_to_pleasant_motoring_e6743f00/d9eb8e50-be84-0136-bd2f-0c729947bf35/0042_58020330.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.082,
+   "lines": 61,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.082,
+   "lines": 61,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.082,
+   "lines": 61,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/9ab2e8f0-1a73-0132-95bd-58d385a7bbd0/0029_5215034.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0588,
+   "lines": 17,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0588,
+   "lines": 17,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0588,
+   "lines": 17,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/3a67a6d0-1a73-0132-91e7-58d385a7bbd0/0081_5208077.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0094,
+   "lines": 106,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0094,
+   "lines": 106,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0094,
+   "lines": 106,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/0387d5f0-1a72-0132-c0b2-58d385a7bbd0/0067_5212925.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0,
+   "lines": 115,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 115,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 115,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/3a67a6d0-1a73-0132-91e7-58d385a7bbd0/0070_5208066.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0105,
+   "lines": 95,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0105,
+   "lines": 95,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0105,
+   "lines": 95,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/a1511390-1a72-0132-f05d-58d385a7bbd0/0073_5207598.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0,
+   "lines": 116,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 116,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 116,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/3a67a6d0-1a73-0132-91e7-58d385a7bbd0/0032_5208028.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0,
+   "lines": 105,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 105,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 105,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/092a3710-1a73-0132-fdcf-58d385a7bbd0/0062_5210167.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0,
+   "lines": 116,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 116,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 116,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/d440c0b0-1a71-0132-7f48-58d385a7bbd0/0080_5213592.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0087,
+   "lines": 115,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0087,
+   "lines": 115,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0087,
+   "lines": 115,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/0387d5f0-1a72-0132-c0b2-58d385a7bbd0/0070_5212928.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0,
+   "lines": 106,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 106,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 106,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/3a67a6d0-1a73-0132-91e7-58d385a7bbd0/0048_5208044.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0,
+   "lines": 99,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 99,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 99,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/go_guide_to_pleasant_motoring_e6743f00/c73ba670-be84-0136-3e6a-1de06228ccb7/0055_58020283.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.3987,
+   "lines": 153,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.3935,
+   "lines": 155,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.3935,
+   "lines": 155,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/092a3710-1a73-0132-fdcf-58d385a7bbd0/0020_5210125.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0,
+   "lines": 115,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 115,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 115,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/4bea2040-1118-0132-673e-58d385a7b928/0040_5207657.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0,
+   "lines": 104,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 104,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 104,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/4bea2040-1118-0132-673e-58d385a7b928/0075_5207692.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0,
+   "lines": 114,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 114,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 114,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/40a8efd0-1a71-0132-336d-58d385a7bbd0/0081_5213983.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.6667,
+   "lines": 9,
+   "bucket": "failing"
+  },
+  "whole": {
+   "share": 0.7982,
+   "lines": 109,
+   "bucket": "failing"
+  },
+  "shipped": {
+   "share": 0.7982,
+   "lines": 109,
+   "bucket": "failing"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/c4391ba0-1a76-0132-7cae-58d385a7bbd0/0103_5205991.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0,
+   "lines": 71,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 71,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 71,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/go_guide_to_pleasant_motoring_e6743f00/cf6c3730-be80-0136-b989-0d485cb06d58/0055_58019945.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.5,
+   "lines": 18,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.5,
+   "lines": 18,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.5,
+   "lines": 18,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/4bea2040-1118-0132-673e-58d385a7b928/0056_5207673.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0,
+   "lines": 119,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 119,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 119,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/bdc16d00-1a74-0132-a071-58d385a7bbd0/0028_5206478.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.009,
+   "lines": 111,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.009,
+   "lines": 111,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.009,
+   "lines": 111,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/bdc16d00-1a74-0132-a071-58d385a7bbd0/0016_5206466.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0,
+   "lines": 120,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 120,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 120,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/n_h_a_directory_and_guide_to_travelers_b33397d0/b33397d0-c009-0136-7aeb-5d14e5199b19/0050_58022287.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0,
+   "lines": 84,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 84,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 84,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/7d566930-1a76-0132-4e16-58d385a7bbd0/0012_5213999.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0,
+   "lines": 112,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 112,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 112,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/40a8efd0-1a71-0132-336d-58d385a7bbd0/0065_5213967.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0,
+   "lines": 120,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 120,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 120,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/a1511390-1a72-0132-f05d-58d385a7bbd0/0041_5207566.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0435,
+   "lines": 92,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0183,
+   "lines": 109,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0435,
+   "lines": 92,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/d440c0b0-1a71-0132-7f48-58d385a7bbd0/0063_5213575.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0095,
+   "lines": 105,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0095,
+   "lines": 105,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0095,
+   "lines": 105,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/3a67a6d0-1a73-0132-91e7-58d385a7bbd0/0038_5208034.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0,
+   "lines": 126,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 126,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 126,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/d440c0b0-1a71-0132-7f48-58d385a7bbd0/0072_5213584.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0093,
+   "lines": 108,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0093,
+   "lines": 108,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0093,
+   "lines": 108,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/a1511390-1a72-0132-f05d-58d385a7bbd0/0039_5207564.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0,
+   "lines": 109,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 109,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 109,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/0387d5f0-1a72-0132-c0b2-58d385a7bbd0/0071_5212929.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0,
+   "lines": 111,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 111,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 111,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/40a8efd0-1a71-0132-336d-58d385a7bbd0/0022_5213924.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0,
+   "lines": 116,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 116,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 116,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/n_h_a_directory_and_guide_to_travelers_b33397d0/b33397d0-c009-0136-7aeb-5d14e5199b19/0031_58022268.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.2258,
+   "lines": 31,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.2258,
+   "lines": 31,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.2258,
+   "lines": 31,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/2dacae50-1a75-0132-d154-58d385a7bbd0/0019_5206417.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0099,
+   "lines": 101,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0099,
+   "lines": 101,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0099,
+   "lines": 101,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/go_guide_to_pleasant_motoring_e6743f00/d9eb8e50-be84-0136-bd2f-0c729947bf35/0011_58020299.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0556,
+   "lines": 36,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0556,
+   "lines": 36,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0556,
+   "lines": 36,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/0387d5f0-1a72-0132-c0b2-58d385a7bbd0/0032_5212890.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0,
+   "lines": 117,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 117,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 117,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/7d566930-1a76-0132-4e16-58d385a7bbd0/0051_5214038.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0,
+   "lines": 123,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 123,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 123,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/n_h_a_directory_and_guide_to_travelers_b33397d0/b33397d0-c009-0136-7aeb-5d14e5199b19/0015_58022252.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0227,
+   "lines": 88,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0227,
+   "lines": 88,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0227,
+   "lines": 88,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/2dacae50-1a75-0132-d154-58d385a7bbd0/0018_5206416.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0,
+   "lines": 113,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 113,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 113,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/go_guide_to_pleasant_motoring_e6743f00/c5e7c5d0-be82-0136-ba10-00950df586e5/0079_58020069.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0263,
+   "lines": 76,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0263,
+   "lines": 76,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0263,
+   "lines": 76,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/go_guide_to_pleasant_motoring_e6743f00/07657da0-be85-0136-af68-033d34e81cb8/0054_58020406.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0746,
+   "lines": 67,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0746,
+   "lines": 67,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0746,
+   "lines": 67,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/go_guide_to_pleasant_motoring_e6743f00/d9434bf0-be82-0136-0d6e-51edd6ad55cc/0015_58020125.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.1905,
+   "lines": 42,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.1905,
+   "lines": 42,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1905,
+   "lines": 42,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/0387d5f0-1a72-0132-c0b2-58d385a7bbd0/0080_5212938.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0,
+   "lines": 89,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 89,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 89,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/travelguide_634f3af0/daf97850-bddf-0136-6b6e-6de495477075/0114_58030766.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0857,
+   "lines": 35,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0857,
+   "lines": 35,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0857,
+   "lines": 35,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/n_h_a_directory_and_guide_to_travelers_b33397d0/b33397d0-c009-0136-7aeb-5d14e5199b19/0055_58022292.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.3571,
+   "lines": 14,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.3571,
+   "lines": 14,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.3571,
+   "lines": 14,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "green_books_and_related/go_guide_to_pleasant_motoring_e6743f00/07657da0-be85-0136-af68-033d34e81cb8/0009_58020361.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.6901,
+   "lines": 71,
+   "bucket": "failing"
+  },
+  "whole": {
+   "share": 0.7042,
+   "lines": 71,
+   "bucket": "failing"
+  },
+  "shipped": {
+   "share": 0.7042,
+   "lines": 71,
+   "bucket": "failing"
+  }
+ },
+ {
+  "page": "green_books_and_related/go_guide_to_pleasant_motoring_e6743f00/d9eb8e50-be84-0136-bd2f-0c729947bf35/0053_58020341.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.032,
+   "lines": 125,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.032,
+   "lines": 125,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.032,
+   "lines": 125,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/go_guide_to_pleasant_motoring_e6743f00/cf6c3730-be80-0136-b989-0d485cb06d58/0086_58019976.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0769,
+   "lines": 26,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0769,
+   "lines": 26,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0769,
+   "lines": 26,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/47e874a0-1a74-0132-a7fb-58d385a7bbd0/0025_5206318.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0,
+   "lines": 113,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 113,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 113,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/40a8efd0-1a71-0132-336d-58d385a7bbd0/0052_5213954.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0,
+   "lines": 76,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 76,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 76,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/n_h_a_directory_and_guide_to_travelers_b33397d0/b33397d0-c009-0136-7aeb-5d14e5199b19/0035_58022272.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0,
+   "lines": 94,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 94,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 94,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/travelguide_634f3af0/cf577120-bddf-0136-6218-09d0e9ca1a4a/0005_58030552.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.4286,
+   "lines": 7,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.4286,
+   "lines": 7,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.4286,
+   "lines": 7,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "green_books_and_related/go_guide_to_pleasant_motoring_e6743f00/c73ba670-be84-0136-3e6a-1de06228ccb7/0034_58020262.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0323,
+   "lines": 62,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0323,
+   "lines": 62,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0323,
+   "lines": 62,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/smith_s_tourist_guide_of_necessary_infor_e20bf5b0/e20bf5b0-c01a-0136-7fe0-000bde94fce8/0082_58051326.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.087,
+   "lines": 69,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.087,
+   "lines": 69,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.087,
+   "lines": 69,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/go_guide_to_pleasant_motoring_e6743f00/07657da0-be85-0136-af68-033d34e81cb8/0060_58020412.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0288,
+   "lines": 104,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0288,
+   "lines": 104,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0288,
+   "lines": 104,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/c4391ba0-1a76-0132-7cae-58d385a7bbd0/0099_5205987.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "mid/green_books",
+  "sub": "g1",
+  "disk": {
+   "share": 0.5833,
+   "lines": 48,
+   "bucket": "failing"
+  },
+  "whole": {
+   "share": 0.5833,
+   "lines": 48,
+   "bucket": "failing"
+  },
+  "shipped": {
+   "share": 0.5833,
+   "lines": 48,
+   "bucket": "failing"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0333_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0333.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.05,
+   "lines": 100,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.02,
+   "lines": 100,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.05,
+   "lines": 100,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0306_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0306.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.018,
+   "lines": 111,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.1518,
+   "lines": 112,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.018,
+   "lines": 111,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0260_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0260.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0147,
+   "lines": 68,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0147,
+   "lines": 68,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0147,
+   "lines": 68,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0365_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0365.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "g1",
+  "disk": {
+   "share": 0.4,
+   "lines": 70,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.4,
+   "lines": 70,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.4,
+   "lines": 70,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0446_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0446.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.03,
+   "lines": 100,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.01,
+   "lines": 100,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.03,
+   "lines": 100,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0259_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0259.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.313,
+   "lines": 115,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.313,
+   "lines": 115,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.313,
+   "lines": 115,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0157_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0157.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0291,
+   "lines": 103,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.2222,
+   "lines": 99,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.0291,
+   "lines": 103,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0473_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0473.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0229,
+   "lines": 131,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.4453,
+   "lines": 128,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.0229,
+   "lines": 131,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0428_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0428.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0273,
+   "lines": 110,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0093,
+   "lines": 108,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0273,
+   "lines": 110,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0261_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0261.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0093,
+   "lines": 107,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0093,
+   "lines": 107,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0093,
+   "lines": 107,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0339_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0339.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0278,
+   "lines": 144,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0072,
+   "lines": 139,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0278,
+   "lines": 144,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0052_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0052.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.1471,
+   "lines": 68,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.1471,
+   "lines": 68,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1471,
+   "lines": 68,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0289_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0289.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0727,
+   "lines": 110,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.5463,
+   "lines": 108,
+   "bucket": "failing"
+  },
+  "shipped": {
+   "share": 0.0727,
+   "lines": 110,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0379_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0379.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0206,
+   "lines": 97,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.1515,
+   "lines": 99,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0206,
+   "lines": 97,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0037_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0037.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.2561,
+   "lines": 82,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.2561,
+   "lines": 82,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.2561,
+   "lines": 82,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0057_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0057.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.1176,
+   "lines": 68,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.1515,
+   "lines": 66,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1176,
+   "lines": 68,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0471_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0471.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0923,
+   "lines": 65,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.28,
+   "lines": 75,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.28,
+   "lines": 75,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0321_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0321.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.1467,
+   "lines": 75,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.6301,
+   "lines": 73,
+   "bucket": "failing"
+  },
+  "shipped": {
+   "share": 0.1467,
+   "lines": 75,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0354_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0354.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0229,
+   "lines": 131,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.6048,
+   "lines": 124,
+   "bucket": "failing"
+  },
+  "shipped": {
+   "share": 0.0229,
+   "lines": 131,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0118_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0118.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0088,
+   "lines": 114,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.4865,
+   "lines": 111,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.0088,
+   "lines": 114,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0120_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0120.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0364,
+   "lines": 110,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.019,
+   "lines": 105,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0364,
+   "lines": 110,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0322_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0322.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0463,
+   "lines": 108,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.2277,
+   "lines": 101,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.0463,
+   "lines": 108,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0341_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0341.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0455,
+   "lines": 132,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0379,
+   "lines": 132,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0455,
+   "lines": 132,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0155_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0155.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0737,
+   "lines": 95,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.7273,
+   "lines": 88,
+   "bucket": "failing"
+  },
+  "shipped": {
+   "share": 0.0737,
+   "lines": 95,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0303_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0303.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0085,
+   "lines": 118,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.5044,
+   "lines": 113,
+   "bucket": "failing"
+  },
+  "shipped": {
+   "share": 0.0085,
+   "lines": 118,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0384_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0384.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.4667,
+   "lines": 90,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.4667,
+   "lines": 90,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.4667,
+   "lines": 90,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0448_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0448.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.024,
+   "lines": 125,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.1339,
+   "lines": 127,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.024,
+   "lines": 125,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0183_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0183.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "cols",
+  "disk": {
+   "share": 0.0148,
+   "lines": 135,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0072,
+   "lines": 139,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0148,
+   "lines": 135,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0038_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0038.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0169,
+   "lines": 59,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0169,
+   "lines": 59,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0169,
+   "lines": 59,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0469_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0469.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "g1",
+  "disk": {
+   "share": 0.4524,
+   "lines": 42,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.4524,
+   "lines": 42,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.4524,
+   "lines": 42,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0252_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0252.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0164,
+   "lines": 61,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0164,
+   "lines": 61,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0164,
+   "lines": 61,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0372_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0372.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "g1",
+  "disk": {
+   "share": 0.322,
+   "lines": 59,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.322,
+   "lines": 59,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.322,
+   "lines": 59,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0512_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0512.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "g1",
+  "disk": {
+   "share": 0.1569,
+   "lines": 51,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.1569,
+   "lines": 51,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1569,
+   "lines": 51,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0044_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0044.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "g1",
+  "disk": {
+   "share": 0.5227,
+   "lines": 44,
+   "bucket": "failing"
+  },
+  "whole": {
+   "share": 0.5227,
+   "lines": 44,
+   "bucket": "failing"
+  },
+  "shipped": {
+   "share": 0.5227,
+   "lines": 44,
+   "bucket": "failing"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0072_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0072.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0455,
+   "lines": 44,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0455,
+   "lines": 44,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0455,
+   "lines": 44,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0015_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0015.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0,
+   "lines": 52,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 52,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 52,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0060_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0060.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "g1",
+  "disk": {
+   "share": 0.7162,
+   "lines": 74,
+   "bucket": "failing"
+  },
+  "whole": {
+   "share": 0.7162,
+   "lines": 74,
+   "bucket": "failing"
+  },
+  "shipped": {
+   "share": 0.7162,
+   "lines": 74,
+   "bucket": "failing"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0329_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0329.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0233,
+   "lines": 43,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0233,
+   "lines": 43,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0233,
+   "lines": 43,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0047_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0047.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "mid/morticians",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0,
+   "lines": 63,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 63,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 63,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0327_p15020coll12:2765_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "cols",
+  "disk": {
+   "share": 0.7753,
+   "lines": 89,
+   "bucket": "failing"
+  },
+  "whole": {
+   "share": 0.7556,
+   "lines": 90,
+   "bucket": "failing"
+  },
+  "shipped": {
+   "share": 0.7556,
+   "lines": 90,
+   "bucket": "failing"
+  }
+ },
+ {
+  "page": "tulsa_1921/0355_p15020coll12:2793_right.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "g1",
+  "disk": {
+   "share": 0.4783,
+   "lines": 184,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.3587,
+   "lines": 184,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.3587,
+   "lines": 184,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "tulsa_1921/0040_p15020coll12:2478_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "g1",
+  "disk": {
+   "share": 0.1126,
+   "lines": 151,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0861,
+   "lines": 151,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0861,
+   "lines": 151,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0274_p15020coll12:2712_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "g1",
+  "disk": {
+   "share": 0.1988,
+   "lines": 161,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.1801,
+   "lines": 161,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1801,
+   "lines": 161,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0255_p15020coll12:2693_right.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "g1",
+  "disk": {
+   "share": 0.1462,
+   "lines": 171,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.1445,
+   "lines": 173,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1445,
+   "lines": 173,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0316_p15020coll12:2754_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "cols",
+  "disk": {
+   "share": 0.1562,
+   "lines": 192,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0625,
+   "lines": 192,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0625,
+   "lines": 192,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0303_p15020coll12:2741_right.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "cols",
+  "disk": {
+   "share": 0.142,
+   "lines": 176,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0904,
+   "lines": 177,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0904,
+   "lines": 177,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0331_p15020coll12:2769_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "cols",
+  "disk": {
+   "share": 0.1436,
+   "lines": 195,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0564,
+   "lines": 195,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0564,
+   "lines": 195,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0378_p15020coll12:2816_right.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "g1",
+  "disk": {
+   "share": 0.1534,
+   "lines": 163,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.1534,
+   "lines": 163,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1534,
+   "lines": 163,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0359_p15020coll12:2797_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "cols",
+  "disk": {
+   "share": 0.122,
+   "lines": 164,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0479,
+   "lines": 167,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0479,
+   "lines": 167,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0325_p15020coll12:2763_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "cols",
+  "disk": {
+   "share": 0.2033,
+   "lines": 182,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.1222,
+   "lines": 180,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.2291,
+   "lines": 179,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "tulsa_1921/0254_p15020coll12:2692_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "g1",
+  "disk": {
+   "share": 0.1187,
+   "lines": 160,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.1187,
+   "lines": 160,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1187,
+   "lines": 160,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0219_p15020coll12:2657_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "g1",
+  "disk": {
+   "share": 0.243,
+   "lines": 107,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.2336,
+   "lines": 107,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.2336,
+   "lines": 107,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "tulsa_1921/0361_p15020coll12:2799_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "cols",
+  "disk": {
+   "share": 0.2784,
+   "lines": 176,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.1011,
+   "lines": 178,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1011,
+   "lines": 178,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0126_p15020coll12:2564_right.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "g1",
+  "disk": {
+   "share": 0.4783,
+   "lines": 138,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.4718,
+   "lines": 142,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.4718,
+   "lines": 142,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "tulsa_1921/0363_p15020coll12:2801_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "cols",
+  "disk": {
+   "share": 0.3744,
+   "lines": 195,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.3538,
+   "lines": 195,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.3538,
+   "lines": 195,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "tulsa_1921/0327_p15020coll12:2765_right.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "g1",
+  "disk": {
+   "share": 0.1684,
+   "lines": 190,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.1111,
+   "lines": 180,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1111,
+   "lines": 180,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0355_p15020coll12:2793_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "cols",
+  "disk": {
+   "share": 0.1257,
+   "lines": 183,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0924,
+   "lines": 184,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0924,
+   "lines": 184,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0320_p15020coll12:2758_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "cols",
+  "disk": {
+   "share": 0.3315,
+   "lines": 181,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.1989,
+   "lines": 181,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1989,
+   "lines": 181,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0315_p15020coll12:2753_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "cols",
+  "disk": {
+   "share": 0.2677,
+   "lines": 198,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.1667,
+   "lines": 198,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1667,
+   "lines": 198,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0037_p15020coll12:2475_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0729,
+   "lines": 96,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0625,
+   "lines": 96,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0625,
+   "lines": 96,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0133_p15020coll12:2571_right.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "g1",
+  "disk": {
+   "share": 0.3333,
+   "lines": 90,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.2667,
+   "lines": 90,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.2667,
+   "lines": 90,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "tulsa_1921/0338_p15020coll12:2776_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "cols",
+  "disk": {
+   "share": 0.4728,
+   "lines": 184,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.462,
+   "lines": 184,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.462,
+   "lines": 184,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "tulsa_1921/0402_p15020coll12:2840_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "g1",
+  "disk": {
+   "share": 0.0882,
+   "lines": 170,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0882,
+   "lines": 170,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0882,
+   "lines": 170,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0240_p15020coll12:2678_right.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "mid/tulsa_1921",
+  "sub": "g1",
+  "disk": {
+   "share": 0.3529,
+   "lines": 119,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.3445,
+   "lines": 119,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.3445,
+   "lines": 119,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "tulsa_1922/0233_p15020coll12:3090.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "g1",
+  "disk": {
+   "share": 0.4,
+   "lines": 65,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.2273,
+   "lines": 66,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.2273,
+   "lines": 66,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "tulsa_1922/0250_p15020coll12:3107.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "g1",
+  "disk": {
+   "share": 0.3366,
+   "lines": 101,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.28,
+   "lines": 100,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.28,
+   "lines": 100,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "tulsa_1922/0684_p15020coll12:3539.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "cols",
+  "disk": {
+   "share": 0.3375,
+   "lines": 160,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.1071,
+   "lines": 168,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1071,
+   "lines": 168,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1922/0272_p15020coll12:3129.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "g1",
+  "disk": {
+   "share": 0.4896,
+   "lines": 96,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.1562,
+   "lines": 96,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1562,
+   "lines": 96,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1922/0357_p15020coll12:3214.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "g1",
+  "disk": {
+   "share": 0.3663,
+   "lines": 101,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.1683,
+   "lines": 101,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1683,
+   "lines": 101,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1922/0124_p15020coll12:2981.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "g1",
+  "disk": {
+   "share": 0.3407,
+   "lines": 91,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.2088,
+   "lines": 91,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.2088,
+   "lines": 91,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "tulsa_1922/0603_p15020coll12:3459.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "g1",
+  "disk": {
+   "share": 0.2632,
+   "lines": 95,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.1875,
+   "lines": 96,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1875,
+   "lines": 96,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1922/0766_p15020coll12:3620.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "cols",
+  "disk": {
+   "share": 0.5,
+   "lines": 128,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.0485,
+   "lines": 165,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0485,
+   "lines": 165,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1922/0799_p15020coll12:3653.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "g1",
+  "disk": {
+   "share": 0.2209,
+   "lines": 163,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.0595,
+   "lines": 168,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0595,
+   "lines": 168,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1922/0827_p15020coll12:3681.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "cols",
+  "disk": {
+   "share": 0.2313,
+   "lines": 160,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.0309,
+   "lines": 162,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0309,
+   "lines": 162,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1922/0769_p15020coll12:3623.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "cols",
+  "disk": {
+   "share": 0.3736,
+   "lines": 91,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.0543,
+   "lines": 184,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0543,
+   "lines": 184,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1922/0829_p15020coll12:3683.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "cols",
+  "disk": {
+   "share": 0.2236,
+   "lines": 161,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.0889,
+   "lines": 180,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0889,
+   "lines": 180,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1922/0396_p15020coll12:3253.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "g1",
+  "disk": {
+   "share": 0.2048,
+   "lines": 83,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.1548,
+   "lines": 84,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1548,
+   "lines": 84,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1922/0530_p15020coll12:3387.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "g1",
+  "disk": {
+   "share": 0.398,
+   "lines": 98,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.2959,
+   "lines": 98,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.2959,
+   "lines": 98,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "tulsa_1922/0921_p15020coll12:3775.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "g1",
+  "disk": {
+   "share": 0.2261,
+   "lines": 115,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.1724,
+   "lines": 116,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1724,
+   "lines": 116,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1922/0539_p15020coll12:3396.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "g1",
+  "disk": {
+   "share": 0.3511,
+   "lines": 94,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.1562,
+   "lines": 96,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1562,
+   "lines": 96,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1922/0606_p15020coll12:3462.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "g1",
+  "disk": {
+   "share": 0.2706,
+   "lines": 85,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.061,
+   "lines": 82,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.061,
+   "lines": 82,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1922/0740_p15020coll12:3594.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "cols",
+  "disk": {
+   "share": 0.5301,
+   "lines": 166,
+   "bucket": "failing"
+  },
+  "whole": {
+   "share": 0.3354,
+   "lines": 164,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.3354,
+   "lines": 164,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "tulsa_1922/0700_p15020coll12:3555.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "cols",
+  "disk": {
+   "share": 0.697,
+   "lines": 165,
+   "bucket": "failing"
+  },
+  "whole": {
+   "share": 0.1235,
+   "lines": 170,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1235,
+   "lines": 170,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1922/0123_p15020coll12:2980.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "g1",
+  "disk": {
+   "share": 0.2165,
+   "lines": 97,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.1262,
+   "lines": 103,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1262,
+   "lines": 103,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1922/0759_p15020coll12:3613.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "cols",
+  "disk": {
+   "share": 0.3254,
+   "lines": 169,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.0947,
+   "lines": 169,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0947,
+   "lines": 169,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1922/0831_p15020coll12:3685.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "cols",
+  "disk": {
+   "share": 0.7245,
+   "lines": 98,
+   "bucket": "failing"
+  },
+  "whole": {
+   "share": 0.5248,
+   "lines": 101,
+   "bucket": "failing"
+  },
+  "shipped": {
+   "share": 0.5248,
+   "lines": 101,
+   "bucket": "failing"
+  }
+ },
+ {
+  "page": "tulsa_1922/0715_p15020coll12:3569.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "cols",
+  "disk": {
+   "share": 0.2485,
+   "lines": 165,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.0637,
+   "lines": 157,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0637,
+   "lines": 157,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1922/0691_p15020coll12:3546.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "cols",
+  "disk": {
+   "share": 0.3853,
+   "lines": 109,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.1716,
+   "lines": 169,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1716,
+   "lines": 169,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1922/0662_p15020coll12:3517.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "mid/tulsa_1922",
+  "sub": "cols",
+  "disk": {
+   "share": 0.4593,
+   "lines": 172,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.0592,
+   "lines": 169,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0592,
+   "lines": 169,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0035_p15020coll12:2473_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "other/guard2",
+  "sub": "",
+  "disk": {
+   "share": 0.0941,
+   "lines": 85,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0706,
+   "lines": 85,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0706,
+   "lines": 85,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0373_p15020coll12:2811_right.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "other/guard2",
+  "sub": "",
+  "disk": {
+   "share": 0.375,
+   "lines": 40,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.325,
+   "lines": 40,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.325,
+   "lines": 40,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "green_books_and_related/go_guide_to_pleasant_motoring_e6743f00/cf6c3730-be80-0136-b989-0d485cb06d58/0031_58019921.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "other/guard2",
+  "sub": "",
+  "disk": {
+   "share": 0.7778,
+   "lines": 9,
+   "bucket": "failing"
+  },
+  "whole": {
+   "share": 0.7778,
+   "lines": 9,
+   "bucket": "failing"
+  },
+  "shipped": {
+   "share": 0.7778,
+   "lines": 9,
+   "bucket": "failing"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/dcf5d950-1a73-0132-6a76-58d385a7bbd0/0065_5214938.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "other/guard2",
+  "sub": "",
+  "disk": {
+   "share": 0.0,
+   "lines": 8,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 8,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 8,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0357_p15020coll12:2795_right.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "other/locate_fail",
+  "sub": "",
+  "disk": {
+   "share": 0.6944,
+   "lines": 180,
+   "bucket": "failing"
+  },
+  "whole": {
+   "share": 0.6742,
+   "lines": 178,
+   "bucket": "failing"
+  },
+  "shipped": {
+   "share": 0.6742,
+   "lines": 178,
+   "bucket": "failing"
+  }
+ },
+ {
+  "page": "tulsa_1921/0051_p15020coll12:2489_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "other/locate_fail",
+  "sub": "",
+  "disk": {
+   "share": 0.1961,
+   "lines": 153,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0844,
+   "lines": 154,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0844,
+   "lines": 154,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/go_guide_to_pleasant_motoring_e6743f00/cf6c3730-be80-0136-b989-0d485cb06d58/0080_58019970.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "other/locate_fail",
+  "sub": "",
+  "disk": {
+   "share": 0.8558,
+   "lines": 215,
+   "bucket": "failing"
+  },
+  "whole": {
+   "share": 0.8558,
+   "lines": 215,
+   "bucket": "failing"
+  },
+  "shipped": {
+   "share": 0.8558,
+   "lines": 215,
+   "bucket": "failing"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0292_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0292.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "other/locate_fail",
+  "sub": "",
+  "disk": {
+   "share": 0.1978,
+   "lines": 91,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.1978,
+   "lines": 91,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1978,
+   "lines": 91,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0313_p15020coll12:2751_right.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "other/span_fail",
+  "sub": "",
+  "disk": {
+   "share": 0.0622,
+   "lines": 193,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0202,
+   "lines": 198,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0202,
+   "lines": 198,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0211_p15020coll12:2649_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "other/span_fail",
+  "sub": "",
+  "disk": {
+   "share": 0.2431,
+   "lines": 181,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.2143,
+   "lines": 182,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.2143,
+   "lines": 182,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/bdc16d00-1a74-0132-a071-58d385a7bbd0/0020_5206470.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "other/span_fail",
+  "sub": "",
+  "disk": {
+   "share": 0.0,
+   "lines": 21,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 38,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 38,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0128_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0128.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "other/span_fail",
+  "sub": "",
+  "disk": {
+   "share": 0.6159,
+   "lines": 138,
+   "bucket": "failing"
+  },
+  "whole": {
+   "share": 0.6159,
+   "lines": 138,
+   "bucket": "failing"
+  },
+  "shipped": {
+   "share": 0.6159,
+   "lines": 138,
+   "bucket": "failing"
+  }
+ },
+ {
+  "page": "tulsa_1921/0386_p15020coll12:2824_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "other/no_gutter",
+  "sub": "",
+  "disk": {
+   "share": 0.2603,
+   "lines": 73,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.274,
+   "lines": 73,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.274,
+   "lines": 73,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "tulsa_1921/0127_p15020coll12:2565_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "other/no_gutter",
+  "sub": "",
+  "disk": {
+   "share": 0.1302,
+   "lines": 169,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.1124,
+   "lines": 169,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1124,
+   "lines": 169,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1921/0175_p15020coll12:2613_right.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "other/no_gutter",
+  "sub": "",
+  "disk": {
+   "share": 0.1296,
+   "lines": 108,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.1296,
+   "lines": 108,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1296,
+   "lines": 108,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "tulsa_1922/0651_p15020coll12:3506.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "other/no_gutter",
+  "sub": "",
+  "disk": {
+   "share": 0.6914,
+   "lines": 81,
+   "bucket": "failing"
+  },
+  "whole": {
+   "share": 0.3684,
+   "lines": 95,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.3684,
+   "lines": 95,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "tulsa_1922/0660_p15020coll12:3515.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "other/no_gutter",
+  "sub": "",
+  "disk": {
+   "share": 0.25,
+   "lines": 20,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.25,
+   "lines": 20,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.25,
+   "lines": 20,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "tulsa_1922/0839_p15020coll12:3693.jpg",
+  "collection": "tulsa_1922",
+  "stratum": "other/no_gutter",
+  "sub": "",
+  "disk": {
+   "share": 0.5116,
+   "lines": 43,
+   "bucket": "failing"
+  },
+  "whole": {
+   "share": 0.2632,
+   "lines": 57,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.2632,
+   "lines": 57,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/639fc110-1a75-0132-d5bf-58d385a7bbd0/0025_5206807.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "other/no_gutter",
+  "sub": "",
+  "disk": {
+   "share": 0.3023,
+   "lines": 43,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.2955,
+   "lines": 44,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.2955,
+   "lines": 44,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "green_books_and_related/go_guide_to_pleasant_motoring_e6743f00/d9eb8e50-be84-0136-bd2f-0c729947bf35/0051_58020339.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "other/no_gutter",
+  "sub": "",
+  "disk": {
+   "share": 0.3239,
+   "lines": 71,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.3239,
+   "lines": 71,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.3239,
+   "lines": 71,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/bdc16d00-1a74-0132-a071-58d385a7bbd0/0032_5206482.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "other/no_gutter",
+  "sub": "",
+  "disk": {
+   "share": 0.0,
+   "lines": 32,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 32,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 32,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0055_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0055.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "other/no_gutter",
+  "sub": "",
+  "disk": {
+   "share": 0.1864,
+   "lines": 59,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.1864,
+   "lines": 59,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1864,
+   "lines": 59,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0102_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0102.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "other/no_gutter",
+  "sub": "",
+  "disk": {
+   "share": 0.1176,
+   "lines": 17,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.1176,
+   "lines": 17,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1176,
+   "lines": 17,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0241_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0241.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "other/no_gutter",
+  "sub": "",
+  "disk": {
+   "share": 0.3953,
+   "lines": 43,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.3953,
+   "lines": 43,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.3953,
+   "lines": 43,
+   "bucket": "borderline"
+  }
+ },
+ {
+  "page": "tulsa_1921/0242_p15020coll12:2680_left.jpg",
+  "collection": "tulsa_1921",
+  "stratum": "other/ran",
+  "sub": "",
+  "disk": {
+   "share": 0.2373,
+   "lines": 177,
+   "bucket": "borderline"
+  },
+  "whole": {
+   "share": 0.1695,
+   "lines": 177,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.1695,
+   "lines": 177,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/6c5ccbe0-1a73-0132-b81d-58d385a7bbd0/0058_5207055.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "other/ran",
+  "sub": "",
+  "disk": {
+   "share": 0.0,
+   "lines": 126,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 126,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0079,
+   "lines": 126,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "green_books_and_related/the_green_book_9ea5d5b0/4bea2040-1118-0132-673e-58d385a7b928/0009_5207626.jpg",
+  "collection": "green_books_and_related",
+  "stratum": "other/ran",
+  "sub": "",
+  "disk": {
+   "share": 0.0,
+   "lines": 83,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0,
+   "lines": 83,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0,
+   "lines": 83,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0264_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0264.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "other/ran",
+  "sub": "",
+  "disk": {
+   "share": 0.0064,
+   "lines": 156,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.0064,
+   "lines": 157,
+   "bucket": "clean"
+  },
+  "shipped": {
+   "share": 0.0064,
+   "lines": 157,
+   "bucket": "clean"
+  }
+ },
+ {
+  "page": "the_national_directory_of_morticians_nationaldirectornati/nationaldirectornati/0505_nationaldirectornati%2Fnationaldirectornati_jp2.zip%2Fnationaldirectornati_jp2%2Fnationaldirectornati_0505.jp2.jpg",
+  "collection": "the_national_directory_of_morticians_nationaldirectornati",
+  "stratum": "other/ran",
+  "sub": "",
+  "disk": {
+   "share": 0.0061,
+   "lines": 163,
+   "bucket": "clean"
+  },
+  "whole": {
+   "share": 0.434,
+   "lines": 159,
+   "bucket": "borderline"
+  },
+  "shipped": {
+   "share": 0.0061,
+   "lines": 163,
+   "bucket": "clean"
+  }
+ }
+]
