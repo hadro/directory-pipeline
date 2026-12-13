@@ -911,6 +911,16 @@ def main() -> None:
         ),
     )
     opts.add_argument(
+        "--join-rows",
+        dest="join_rows",
+        action="store_true",
+        help=(
+            "For --align-ocr: join side-by-side Surya boxes of one printed row "
+            "(a house number and its name, a name and its address across a dot "
+            "leader) when Gemini wrote them as one line. Off by default."
+        ),
+    )
+    opts.add_argument(
         "--no-text",
         dest="no_text",
         action="store_true",

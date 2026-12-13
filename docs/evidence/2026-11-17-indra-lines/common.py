@@ -19,6 +19,7 @@ sys.path.insert(0, str(PANEL))
 
 import pipeline.align_ocr as A  # noqa: E402
 from placement_panel import FRAG, head  # noqa: E402,F401  (re-exported)
+from utils.row_join import JOIN_SHARE, join_rows  # noqa: E402,F401  (re-exported; production's copy)
 
 TALL = 2.0          # a box taller than this × the page's median line height
 DISAGREE = 0.5      # head similarity under this: bound text is not what the detector read
@@ -50,61 +51,6 @@ def pick_gemini(img: Path, model: str | None = None) -> Path | None:
     cands = [c for c in cands if not c.name.endswith("_entries_error.txt")]
     pref = [c for c in cands if c.name.endswith("_gemini-3.1-flash-lite.txt")]
     return (pref or sorted(cands) or [None])[0]
-
-
-JOIN_SHARE = 0.75   # share of each piece's words that must appear in the one Gemini line
-
-
-def _words(text: str) -> set[str]:
-    return set(re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).split())
-
-
-def join_rows(lines: list[dict], gl: list[str]) -> list[dict]:
-    """Join side-by-side pieces of one printed row that Gemini wrote as one line.
-
-    Detectors box a house number apart from its name (Tulsa's street pages), and a
-    name apart from its address across a dot leader (the Green Book). Gemini writes
-    each row as one line, and alignment pairs one line with one box. Two pieces on
-    the same row, with no box between them, are joined when most of each piece's
-    words appear together in a single Gemini line: across a column gutter they never
-    do, since two columns' words do not share a Gemini line.
-    """
-    gem = [_words(g) for g in gl]
-    by_word: dict[str, set[int]] = {}
-    for i, ws in enumerate(gem):
-        for w in ws:
-            by_word.setdefault(w, set()).add(i)
-
-    def together(a: set, b: set) -> bool:
-        if not a or not b:
-            return False
-        cands = set().union(*(by_word.get(w, set()) for w in a | b))
-        return any(len(a & gem[i]) >= JOIN_SHARE * len(a) and len(b & gem[i]) >= JOIN_SHARE * len(b)
-                   for i in cands)
-
-    lines = sorted(lines, key=lambda ln: (ln["bbox"][0], ln["bbox"][1]))
-    out, used = [], set()
-    for i, ln in enumerate(lines):
-        if i in used:
-            continue
-        cur = dict(ln)
-        while True:
-            x0, y0, x1, y1 = cur["bbox"]
-            right = [j for j, m in enumerate(lines) if j not in used and j != i and m["bbox"][0] >= x1 - 2
-                     and min(y1, m["bbox"][3]) - max(y0, m["bbox"][1])
-                     >= 0.6 * min(y1 - y0, m["bbox"][3] - m["bbox"][1])]
-            if not right:
-                break
-            j = min(right, key=lambda j: lines[j]["bbox"][0])
-            nxt = lines[j]
-            if not together(_words(cur.get("text", "")), _words(nxt.get("text", ""))):
-                break
-            used.add(j)
-            b = nxt["bbox"]
-            cur["bbox"] = [x0, min(y0, b[1]), max(x1, b[2]), max(y1, b[3])]
-            cur["text"] = f"{cur.get('text', '')} {nxt.get('text', '')}".strip()
-        out.append(cur)
-    return out
 
 
 def prepare(lines_json: Path, min_conf: float = 0.35, mask_pictures: bool = False,

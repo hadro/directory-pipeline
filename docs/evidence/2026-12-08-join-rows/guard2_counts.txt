@@ -1,0 +1,8 @@
+guard2 pages 411, pages with a join 351, joins 20303
+  joins with a gap over 2% of page width: 15908
+  joins with a gap over 5% of page width: 2031
+  joins with a gap over 10% of page width: 1455
+  joins with a gap over 20% of page width: 642
+  joined boxes wider than 50% of the page: 1878
+  joined boxes wider than 70% of the page: 706
+crops written: 60

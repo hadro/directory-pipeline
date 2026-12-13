@@ -116,6 +116,7 @@ STAGES: "list[StageDef]" = [
             Opt("workers", "--workers", when="not_none"),
             Opt("force", "--force", kind="switch"),
             Opt("min_surya_confidence", "--min-surya-confidence", when="not_none"),
+            Opt("join_rows", "--join-rows", kind="switch"),
         ),
     ),
     StageDef(

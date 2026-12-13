@@ -161,6 +161,14 @@ def test_not_none_options_emit_zero_values(tmp_path):
     assert runs == [[str(tmp_path), "--workers", "0", "--min-surya-confidence", "0.0"]]
 
 
+def test_align_ocr_join_rows_is_a_switch(tmp_path):
+    stage = STAGE_BY_NAME["align_ocr"]
+    assert build_declarative_args(stage, tmp_path, ns()) == [[str(tmp_path)]]
+    assert build_declarative_args(stage, tmp_path, ns(join_rows=True)) == [
+        [str(tmp_path), "--join-rows"]
+    ]
+
+
 def test_switch_options_absent_when_false(tmp_path):
     args = build_declarative_args(STAGE_BY_NAME["surya_detect"], tmp_path, ns())
     assert args == [str(tmp_path)]

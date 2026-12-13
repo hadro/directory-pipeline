@@ -244,6 +244,9 @@ def _parser_ocr() -> argparse.ArgumentParser:
                    help="Force re-processing of already-aligned files")
     p.add_argument("--min-surya-confidence", type=float, metavar="THRESHOLD", default=None,
                    help="Skip Surya lines below this confidence (0.0–1.0, default: 0.35)")
+    p.add_argument("--join-rows", action="store_true",
+                   help="Join side-by-side Surya boxes of one printed row that Gemini "
+                        "wrote as one line (off by default)")
     p.add_argument("--batch-size", type=int, metavar="N", default=None,
                    help="Images per Surya inference batch (reduce if OOM)")
     p.add_argument("--blank-threshold", type=float, metavar="F", default=None,
@@ -282,6 +285,7 @@ def _ocr(args: argparse.Namespace) -> None:
     if args.force:                  cmd.append("--force")
     if args.min_surya_confidence is not None:
         cmd += ["--min-surya-confidence", str(args.min_surya_confidence)]
+    if args.join_rows:              cmd.append("--join-rows")
     if args.batch_size:             cmd += ["--batch-size", str(args.batch_size)]
     if args.blank_threshold is not None:
         cmd += ["--blank-threshold", str(args.blank_threshold)]

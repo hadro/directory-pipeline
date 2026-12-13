@@ -1,0 +1,61 @@
+crop,drawn_as,page,max_gap_frac,width_frac,n_pieces,verdict,note
+00_gap.png,gap,1869_geo_p_rowell_and_co_s_american_news_sn82007064_gdc_sn82007064_1869/sn82007064/0370_public:gdc:sn82007064_1869:0370.jpg,0.7118,0.8235,2,one_row,Table-of-contents line: 'Children' joined to page number 187 by dot leader.
+01_gap.png,gap,green_books_and_related/go_guide_to_pleasant_motoring_e6743f00/c5e7c5d0-be82-0136-ba10-00950df586e5/0078_58020068.jpg,0.6294,0.8257,2,one_row,"Page-header line, NEW YORK at left and GO at right, one running head."
+02_gap.png,gap,green_books_and_related/go_guide_to_pleasant_motoring_e6743f00/d9eb8e50-be84-0136-bd2f-0c729947bf35/0035_58020323.jpg,0.572,0.6359,2,crosses_columns,Text 'Ave.' on the left joined to 'Washington' on a map image across the page.
+03_gap.png,gap,lain_s_brooklyn_street_directory_and_buy_ldpd_11290437_000/ldpd_11290437_000/0009_ldpd_11290437_000%2Fldpd_11290437_000_jp2.zip%2Fldpd_11290437_000_jp2%2Fldpd_11290437_000_0008.jp2.jpg,0.5125,0.7683,2,one_row,"Name, dot leader and trade/number on one directory line."
+04_gap.png,gap,lain_s_brooklyn_street_directory_and_buy_ldpd_11290437_000/ldpd_11290437_000/0008_ldpd_11290437_000%2Fldpd_11290437_000_jp2.zip%2Fldpd_11290437_000_jp2%2Fldpd_11290437_000_0007.jp2.jpg,0.4717,0.78,2,one_row,Name and page/trade value joined by dot leader in one line.
+05_gap.png,gap,the_classified_directory_of_negro_busine_classifieddirect00bu/classifieddirect00bure/0031_classifieddirect00bure%2Fclassifieddirect00bure_jp2.zip%2Fclassifieddirect00bure_jp2%2Fclassifieddirect00bure_0031.jp2.jpg,0.4675,0.8472,2,one_row,"Name, dot leader and address on one line."
+06_gap.png,gap,the_classified_directory_of_negro_busine_classifieddirect00bu/classifieddirect00bure/0021_classifieddirect00bure%2Fclassifieddirect00bure_jp2.zip%2Fclassifieddirect00bure_jp2%2Fclassifieddirect00bure_0021.jp2.jpg,0.4585,0.8422,2,one_row,Name and address joined by dash leader in one line.
+07_gap.png,gap,tulsa_1921/0342_p15020coll12:2780_right.jpg,0.4512,0.7637,2,one_row,"Ad footer line, address at left and telephone at right."
+08_gap.png,gap,tulsa_1921/0347_p15020coll12:2785_right.jpg,0.4502,0.6211,2,crosses_columns,House number 730 in left column joined to 'OWEN PARK' heading in right column.
+09_gap.png,gap,tulsa_1922/0692_p15020coll12:3547.jpg,0.4494,0.7824,2,one_row,"Ad footer line, address and telephone."
+10_gap.png,gap,hearnes_brooklyn_city_directory_for_hearnesbrooklync1852/hearnesbrooklync1852unse/0574_hearnesbrooklync1852unse%2Fhearnesbrooklync1852unse_jp2.zip%2Fhearnesbrooklync1852unse_jp2%2Fhearnesbrooklync1852unse_0578.jp2.jpg,0.4489,0.83,2,one_row,Name and page number across one index line.
+11_gap.png,gap,tulsa_1922/0663_p15020coll12:3518.jpg,0.4482,0.7707,2,one_row,"Ad footer line, address and telephone."
+12_gap.png,gap,tulsa_1922/0740_p15020coll12:3594.jpg,0.4466,0.7749,2,one_row,Ad footer: address and phone on one printed line.
+13_gap.png,gap,tulsa_1922/0679_p15020coll12:3534.jpg,0.4465,0.7686,2,one_row,"Ad footer line, address and telephone."
+14_gap.png,gap,tulsa_1922/0727_p15020coll12:3581.jpg,0.4464,0.7636,2,one_row,Address and 'Osage 1905' phone on one ad line.
+15_gap.png,gap,tulsa_1922/0743_p15020coll12:3597.jpg,0.4451,0.7595,2,one_row,"Ad footer line, address and telephone."
+16_gap.png,gap,tulsa_1921/0354_p15020coll12:2792_left.jpg,0.4443,0.7773,2,one_row,"Ad line 'Phone 1661' and 'Robinson Bldg.' under column text, single full-width line."
+17_gap.png,gap,tulsa_1922/0772_p15020coll12:3626.jpg,0.4442,0.7837,2,one_row,"Ad footer line, address and telephone."
+18_gap.png,gap,tulsa_1922/0823_p15020coll12:3677.jpg,0.441,0.7583,2,one_row,"Same ad address/phone line, one full-width line."
+19_gap.png,gap,tulsa_1922/0695_p15020coll12:3550.jpg,0.4398,0.7604,2,one_row,"Ad footer line, address and telephone."
+20_gap.png,gap,tulsa_1921/0314_p15020coll12:2752_left.jpg,0.4365,0.7676,2,one_row,"Ad line 'Phone 1661 ... Robinson Bldg.' full-width, one line."
+21_gap.png,gap,tulsa_1922/0807_p15020coll12:3661.jpg,0.4355,0.7489,2,one_row,"Ad footer line, address and telephone."
+22_gap.png,gap,tulsa_1921/0371_p15020coll12:2809_left.jpg,0.4297,0.7793,2,one_row,"Ad banner line 'FRANK S. BARCLAY ... C. C. COOK', a full-width advertisement row below the columns."
+23_gap.png,gap,tulsa_1921/0365_p15020coll12:2803_left.jpg,0.416,0.7764,2,one_row,"Ad footer line, address and telephone."
+24_rand.png,rand,tulsa_1922/0813_p15020coll12:3667.jpg,0.0264,0.1734,3,one_row,"Number, initial and surname in one entry in one column."
+25_rand.png,rand,tulsa_1922/0677_p15020coll12:3532.jpg,0.0267,0.1752,2,one_row,House number plus resident name within one column.
+26_rand.png,rand,tulsa_1922/0782_p15020coll12:3636.jpg,0.0285,0.1841,4,one_row,Number and name pieces in one entry.
+27_rand.png,rand,tulsa_1922/0681_p15020coll12:3536.jpg,0.0251,0.2349,2,one_row,House number plus name in left column.
+28_rand.png,rand,1869_geo_p_rowell_and_co_s_american_news_sn82007064_gdc_sn82007064_1869/sn82007064/0366_public:gdc:sn82007064_1869:0366.jpg,0.1202,0.258,2,one_row,"Table row 'NEWS, ... Toulon,' in the right column, with a wide gap between the paper and the town."
+29_rand.png,rand,tulsa_1922/0818_p15020coll12:3672.jpg,0.0241,0.209,2,one_row,House number plus name in right column.
+30_rand.png,rand,tulsa_1922/0662_p15020coll12:3517.jpg,0.0366,0.2975,2,one_row,Number and name in one right-column entry.
+31_rand.png,rand,lain_s_brooklyn_street_directory_and_buy_ldpd_11290437_000/ldpd_11290437_000/0188_ldpd_11290437_000%2Fldpd_11290437_000_jp2.zip%2Fldpd_11290437_000_jp2%2Fldpd_11290437_000_0187.jp2.jpg,0.005,0.2342,2,one_row,"Left and right house numbers plus street name, one line in one column."
+32_rand.png,rand,lain_s_brooklyn_street_directory_and_buy_ldpd_11290437_000/ldpd_11290437_000/0054_ldpd_11290437_000%2Fldpd_11290437_000_jp2.zip%2Fldpd_11290437_000_jp2%2Fldpd_11290437_000_0053.jp2.jpg,0.0217,0.2083,2,one_row,House number and street name in one right-column line.
+33_rand.png,rand,tulsa_1922/0690_p15020coll12:3545.jpg,0.0258,0.1911,2,one_row,House number plus name in left column.
+34_rand.png,rand,tulsa_1922/0749_p15020coll12:3603.jpg,0.0258,0.274,3,one_row,Number and name in one right-column entry.
+35_rand.png,rand,lain_s_brooklyn_street_directory_and_buy_ldpd_11290437_000/ldpd_11290437_000/0046_ldpd_11290437_000%2Fldpd_11290437_000_jp2.zip%2Fldpd_11290437_000_jp2%2Fldpd_11290437_000_0045.jp2.jpg,-0.0017,0.1717,2,one_row,Left and right numbers plus street name in left column.
+36_rand.png,rand,tulsa_1922/0666_p15020coll12:3521.jpg,0.0258,0.2658,2,one_row,Number and name in one entry.
+37_rand.png,rand,tulsa_1921/0333_p15020coll12:2771_right.jpg,0.0254,0.1797,2,one_row,Number plus name in left column.
+38_rand.png,rand,lain_s_brooklyn_street_directory_and_buy_ldpd_11290437_000/ldpd_11290437_000/0170_ldpd_11290437_000%2Fldpd_11290437_000_jp2.zip%2Fldpd_11290437_000_jp2%2Fldpd_11290437_000_0169.jp2.jpg,0.0067,0.1783,2,one_row,Two street numbers and a street name in one left-column line.
+39_rand.png,rand,tulsa_1922/0749_p15020coll12:3603.jpg,0.0258,0.1708,3,one_row,Number plus name in the right column.
+40_rand.png,rand,tulsa_1922/0693_p15020coll12:3548.jpg,0.0266,0.2454,2,one_row,Number and name in one entry.
+41_rand.png,rand,lain_s_brooklyn_street_directory_and_buy_ldpd_11290437_000/ldpd_11290437_000/0198_ldpd_11290437_000%2Fldpd_11290437_000_jp2.zip%2Fldpd_11290437_000_jp2%2Fldpd_11290437_000_0197.jp2.jpg,-0.0017,0.1958,2,one_row,Two house numbers plus street name in right column.
+42_rand.png,rand,tulsa_1921/0303_p15020coll12:2741_right.jpg,0.0166,0.2451,3,one_row,Number and name in one entry.
+43_rand.png,rand,lain_s_brooklyn_street_directory_and_buy_ldpd_11290437_000/ldpd_11290437_000/0210_ldpd_11290437_000%2Fldpd_11290437_000_jp2.zip%2Fldpd_11290437_000_jp2%2Fldpd_11290437_000_0209.jp2.jpg,0.0175,0.2092,2,one_row,Two house numbers plus street name in right column.
+44_rand.png,rand,tulsa_1921/0368_p15020coll12:2806_right.jpg,0.0283,0.2031,2,one_row,Number and name in one right-column entry.
+45_rand.png,rand,tulsa_1922/0743_p15020coll12:3597.jpg,0.0266,0.2497,2,one_row,Number plus name in right column.
+46_rand.png,rand,tulsa_1922/0823_p15020coll12:3677.jpg,0.0263,0.2016,3,one_row,Number and name in one entry.
+47_rand.png,rand,lain_s_brooklyn_street_directory_and_buy_ldpd_11290437_000/ldpd_11290437_000/0042_ldpd_11290437_000%2Fldpd_11290437_000_jp2.zip%2Fldpd_11290437_000_jp2%2Fldpd_11290437_000_0041.jp2.jpg,0.04,0.1592,2,one_row,Number and street name in right column.
+48_rand.png,rand,lain_s_brooklyn_street_directory_and_buy_ldpd_11290437_000/ldpd_11290437_000/0032_ldpd_11290437_000%2Fldpd_11290437_000_jp2.zip%2Fldpd_11290437_000_jp2%2Fldpd_11290437_000_0031.jp2.jpg,0.0158,0.2342,2,one_row,Number and street names in one right-column line.
+49_rand.png,rand,lain_s_brooklyn_street_directory_and_buy_ldpd_11290437_000/ldpd_11290437_000/0206_ldpd_11290437_000%2Fldpd_11290437_000_jp2.zip%2Fldpd_11290437_000_jp2%2Fldpd_11290437_000_0205.jp2.jpg,0.0075,0.1667,2,one_row,Two numbers plus street name in left column.
+50_rand.png,rand,brewers_guide_for_the_united_states_cana_bd047d10/bd047d10-cf0f-0131-cc6d-58d385a7bbd0/0166_5143090.jpg,0.0258,0.3967,5,one_row,"Numeric table row spanning the table's columns, one row."
+51_rand.png,rand,lain_s_brooklyn_street_directory_and_buy_ldpd_11290437_000/ldpd_11290437_000/0196_ldpd_11290437_000%2Fldpd_11290437_000_jp2.zip%2Fldpd_11290437_000_jp2%2Fldpd_11290437_000_0195.jp2.jpg,0.0058,0.1483,2,one_row,Two numbers plus street name in right column.
+52_rand.png,rand,tulsa_1921/0359_p15020coll12:2797_left.jpg,0.0303,0.2158,2,one_row,Number and name in one entry.
+53_rand.png,rand,tulsa_1921/0299_p15020coll12:2737_right.jpg,0.0254,0.2109,2,one_row,Number plus name in right column.
+54_rand.png,rand,tulsa_1922/0779_p15020coll12:3633.jpg,0.0267,0.1949,2,one_row,Number and name in one entry.
+55_rand.png,rand,tulsa_1921/0312_p15020coll12:2750_right.jpg,0.0479,0.1816,2,one_row,Number plus name in left column.
+56_rand.png,rand,tulsa_1921/0365_p15020coll12:2803_left.jpg,0.0283,0.166,2,one_row,Number and name in one entry.
+57_rand.png,rand,lain_s_brooklyn_street_directory_and_buy_ldpd_11290437_000/ldpd_11290437_000/0136_ldpd_11290437_000%2Fldpd_11290437_000_jp2.zip%2Fldpd_11290437_000_jp2%2Fldpd_11290437_000_0135.jp2.jpg,0.04,0.175,2,one_row,"Number, asterisk and street name in left column."
+58_rand.png,rand,tulsa_1922/0685_p15020coll12:3540.jpg,0.0233,0.2235,2,one_row,Number and name in one entry.
+59_rand.png,rand,tulsa_1922/0813_p15020coll12:3667.jpg,0.0264,0.3238,2,one_row,Number plus business name in left column.
