@@ -269,11 +269,17 @@ guess — a confidently wrong box is the failure this exists to prevent. Refusal
 `unplaced_entries` in each page's `*_entries.json`; collate them with
 `tools/collate_review_queue.py`.
 
-**`tools/patch_canvas_fragments.py` does not follow that rule yet.** A refused entry keeps
-whatever `canvas_fragment` it had ("Leave whatever is there"), and no `unplaced_entries` is
-written. After a re-align those are stale boxes: 375 on Tovey's, most of them wrong.
-`extract_entries.py` resets them to the bare canvas URI. Fix the tool before re-binding
-anything on disk: `docs/evidence/2026-12-07-phase0-baseline/brewery-realign/binder_gap.md`.
+`tools/patch_canvas_fragments.py` follows the same rule. It used to leave a refused entry's
+old box in place, which after a re-align was a stale box: 375 on Tovey's, most of them
+wrong (`docs/evidence/2026-12-07-phase0-baseline/brewery-realign/binder_gap.md`). It now
+resets refused entries to the bare canvas URI and writes `unplaced_entries`, so re-binding
+on disk with it is safe. It patches `canvas_fragment` in each CSV in place, never rebuilding
+it, and pairs rows with entries by every field, then by name and address, so rows edited
+after extraction still get their box (the CSV is read BOM-aware, for spreadsheet resaves).
+Rows that match neither, and rows on pages this run did not bind, keep their old box and are
+named in `WARNING` lines; a CSV lacking `canvas_fragment`/`image` is warned about rather
+than treated as missing rows. Writes to both the cache JSON and the CSV go through a temp
+file and are renamed over the original.
 
 `tools/audit_entry_bindings.py` measures placement without ground truth and is the
 before/after checkpoint for any change to alignment or binding. **Coverage is not
