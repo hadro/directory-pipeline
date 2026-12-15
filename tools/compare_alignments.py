@@ -207,6 +207,17 @@ def main() -> None:
         raise SystemExit(
             f"No overlapping pages.\n  old={len(old_idx)} new={len(new_idx)} surya={len(sur_idx)}"
         )
+    joined = [p for stem in stems for p in (old_idx[stem], new_idx[stem])
+              if json.loads(p.read_text(encoding="utf-8")).get("join_rows")]
+    if joined:
+        # Each box is looked up in *_surya.json, where a joined box does not exist:
+        # most joined lines go unscored and the rest compare a whole row with one
+        # piece, which reads as a coverage collapse and an agreement gain.
+        raise SystemExit(
+            f"{len(joined)} aligned file(s) were made with --join-rows (e.g. {joined[0]}); "
+            "this tool cannot score joined alignments. Compare them with the placement "
+            "judge, docs/evidence/2026-11-17-indra-lines/entry_placement.py, instead."
+        )
     print(f"Scoring {len(stems)} page(s) present in old, new, and surya sets…\n")
 
     rows = []

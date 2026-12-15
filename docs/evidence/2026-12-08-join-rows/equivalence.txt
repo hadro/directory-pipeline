@@ -1,0 +1,5 @@
+pages 10511
+  off/on same/same: 10359
+  off/on skip: 152
+pages where the join merged anything: 6482, pieces merged: 80558
+DIFF pages: 0

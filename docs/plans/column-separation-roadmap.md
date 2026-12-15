@@ -1,6 +1,7 @@
 # Column separation and line placement: roadmap
 
-**Created 2026-12-06.** This is a plan. No pipeline code in it is implemented yet. Phase 0, which is evidence only, is done except the labels (2026-12-08). It brings together
+**Created 2026-12-06.** This is a plan. Phase 1 (the row join) has since shipped
+behind a flag, off by default (PR #20, 2026-12-15); the rest is not implemented yet. Phase 0, which is evidence only, is done except the labels (2026-12-08). It brings together
 a read-only census of the 10,515 production `*_surya.json` pages, a page-anatomy pass over 15
 rendered pages, a sweep of this repo's plans and evidence and of the sibling repos, and a
 literature and model survey in which every external source was opened. Read
@@ -231,7 +232,7 @@ exist only in the Indra evidence folder.
 | Inversion-aware `_alignment_cost` | shipped; rarely reached on city directories (CLAUDE.md). The 2026-09-04 "fails on city directories" table is a harness artifact, superseded by the 2026-10-17 panel | `docs/evidence/2026-09-04-column-selection-criterion/` (erratum), `docs/evidence/2026-10-17-column-alignment-panel/` |
 | Indra as line detector, cascade with Surya | measured, "not ready" as one choice for all collections (Green Books trail) | `docs/evidence/2026-11-17-indra-lines/` |
 | Surya detector + Indra recognizer | ties Surya; a speed play. Its strip split takes line height from Surya's p25 box, which fails on polk1933bk (5.7% clean) | historical-ocr-eval `docs/plan.md` §6, ~l.1274 |
-| Row join (`common.join_rows`) | measured only with the mask on Tulsa and the Green Books; not shipped | Indra README "Next" #2 |
+| Row join (`utils/row_join.py`) | shipped behind `--join-rows`, off by default (PR #20). Mask off: Tulsa street pages 15.8% → 7.9% wrong, Green Books 90.8% good / 1.5% wrong, gold 96.3% (no margin), breweries in band on 11 of 12 volumes | `docs/evidence/2026-12-08-join-rows/` |
 | Picture mask | measured, costs about 500 Tulsa entries; body-size variant not tried | Indra README "Next" #3 |
 | Gutter-hoist option A ("band of its own") | planned, not started | `docs/plans/gutter-hoist-fix.md` |
 | Option B (move the gutter), option C (bands) | deferred | same |
@@ -691,10 +692,27 @@ judge's idea of what is printed along with the treatment.
   - Green Books: 90.8% good, 1.5% wrong, so the bar is met.
   - Overall: wrong + weak among placed falls from 8.7% to 7.3%, and good rises from 76.9% to
     78.6%.
-  - Not yet run: the gold panel and the dense pages (`gold_panel.py --join-rows`), and the
-    per-volume brewery check. One Tovey's volume, 1c3611d0, goes from 11.3% to 11.9% wrong.
+  - Since run, mask off (2026-12-08): the gold panel scores 96.3% (96.4% without the join),
+    so the bar is met with no margin; no dense page loses gold rows; the breweries are within
+    ±0.5 points on 11 of 12 volumes, with Tovey's `1c3611d0` outside (11.31% → 11.91% wrong,
+    15 entries net across 11 pages worse and 6 better). Commands and per-volume tables:
+    `docs/evidence/2026-12-08-join-rows/`.
   - "22.1%" is the published boxes' wrong share over **all** street entries (4,835 of 21,902).
     Its run was never committed (`budget/README.md`).
+- **Status (2026-12-15): shipped behind `--join-rows`, off by default** (PR #20). `join_rows`
+  lives in `utils/row_join.py`, which the evidence `common.py` imports, so what ships and what
+  was measured cannot drift; `align_image()` calls it after
+  `_expand_multiline_surya_lines()`, before the short- and margin-line filters.
+  `join_equivalence.py` compares production against the measured arm on all 10,359 census
+  pages and finds them identical, flag off and on, so Phase 0's `surya_join` numbers are this
+  code's numbers. `possible_column_merge` counts Surya's lines through the same filters and
+  column plan as the flag-off path, so the join cannot flag pages for `--retry-merged` on its
+  own. `tools/compare_alignments.py` refuses joined alignments (it looks boxes up in
+  `*_surya.json`, where a joined box does not exist). The plumbing reaches `main.py`,
+  `pipeline ocr`, `pipeline guided` and the Flask app. Open, deliberately unchanged because
+  either change requires rerunning the budget and every judge: do not join one-word pieces
+  across a wide gap (2 of the 24 widest-gap Guard 2 joins cross a gutter) and do not join onto
+  a label that spans several rows (Tovey's `0063`).
 - **Cost:** CPU.
 - **Rollback:** flag off.
 

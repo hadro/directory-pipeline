@@ -61,7 +61,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from urllib.parse import urlparse
 
-from utils import iiif_utils
+from utils import iiif_utils, row_join
 from utils.column_utils import (
     MIN_COLUMN_COVERAGE,
     MIN_COLUMN_FRAC,
@@ -1426,15 +1426,38 @@ def _preserve_manual_lines(
     return kept, remaining, len(manual)
 
 
+def _filter_and_order(lines: list[dict], img_w: int, page_w: int):
+    """Drop short and margin lines, then put the rest in reading order.
+
+    Returns (lines, column_groups, fallback_order). When plan_columns() resolves
+    the page, lines are the header and the substantial columns only (a minor
+    column's lines are dropped), column_groups is [header, *columns] and
+    fallback_order is the legacy order of every kept line. Otherwise lines are in
+    the legacy order and the other two are None.
+    """
+    lines = filter_margin_lines(filter_short_lines(lines), img_w)
+    column_plan = plan_columns(lines, page_w)
+    if column_plan is None:
+        return _legacy_reading_order(lines, page_w), None, None
+    header, columns = column_plan
+    return (header + [ln for col in columns for ln in col], [header] + columns,
+            _legacy_reading_order(lines, page_w))
+
+
 def align_image(
     image_path: Path,
     model: str,
     force: bool = False,
     quiet: bool = False,
     min_surya_confidence: float = 0.35,
+    join_rows: bool = False,
 ) -> tuple[str, bool]:
     """
     Align Gemini OCR text and Surya bounding boxes for one image.
+
+    *join_rows* joins side-by-side Surya pieces of one printed row that Gemini
+    wrote as one line (utils/row_join.py), before the short- and margin-line
+    filters, where it was measured.
 
     Returns (status, possible_column_merge) where status is one of
     'ok' / 'skipped' / 'missing' / 'failed' and possible_column_merge is True
@@ -1462,26 +1485,6 @@ def align_image(
         )
         lines = _expand_multiline_surya_lines(lines)
 
-        img_w, img_h = page_bbox[2], page_bbox[3]
-        page_w = img_w - page_bbox[0]
-
-        lines = filter_short_lines(lines)
-        lines = filter_margin_lines(lines, img_w)
-
-        # Resolve the page into columns once, here, where both the geometry and
-        # (below) the Gemini text are in scope.  build_aligned_lines needs both
-        # to decide whether a column-partitioned alignment is safe.
-        column_plan   = plan_columns(lines, page_w)
-        fallback_order = None
-        if column_plan is not None:
-            header, columns = column_plan
-            column_groups  = [header] + columns
-            fallback_order = _legacy_reading_order(lines, page_w)
-            lines = header + [ln for col in columns for ln in col]
-        else:
-            column_groups = None
-            lines = _legacy_reading_order(lines, page_w)
-
         # Gemini text ---------------------------------------------------------
         # Parse line-by-line, filtering delimiter markers but tracking which
         # content lines fall inside advertisement blocks.  Ad-block lines are
@@ -1503,6 +1506,19 @@ def align_image(
                 gemini_ad_indices.add(len(gemini_lines))
             gemini_lines.append(_ln)
 
+        pieces = lines
+        joined = join_rows and bool(gemini_lines)   # as measured: no Gemini text, no join
+        if joined:
+            lines = row_join.join_rows(lines, gemini_lines)
+
+        img_w, img_h = page_bbox[2], page_bbox[3]
+        page_w = img_w - page_bbox[0]
+
+        # Resolve the page into columns once, here, where both the geometry and
+        # the Gemini text are in scope.  build_aligned_lines needs both
+        # to decide whether a column-partitioned alignment is safe.
+        lines, column_groups, fallback_order = _filter_and_order(lines, img_w, page_w)
+
         # IIIF canvas info ----------------------------------------------------
         fragment, canvas_meta = resolve_fragment_fn(image_path, img_w, img_h)
 
@@ -1517,8 +1533,12 @@ def align_image(
             and surya_median_conf < _LOW_CONFIDENCE_PAGE_THRESHOLD
         )
 
-        # Flag pages where Gemini may have merged two columns per line.
-        n_surya  = len(lines)
+        # Flag pages where Gemini may have merged two columns per line. Count
+        # Surya's lines as they would be without the join, through the same
+        # filters and column plan: where Gemini read across the columns, the
+        # join merges exactly the boxes this ratio is meant to see.
+        n_surya  = (len(_filter_and_order(pieces, img_w, page_w)[0])
+                    if joined else len(lines))
         n_gemini = len(gemini_lines)
         ratio = n_surya / n_gemini if n_gemini >= _MERGE_MIN_LINES else 0.0
         possible_column_merge = (
@@ -1545,6 +1565,7 @@ def align_image(
             "needs_review": needs_review,
             "possible_column_merge": possible_column_merge,
             "manual_lines_preserved": n_manual,
+            "join_rows": joined,
             "lines": result_lines,
             "unmatched_gemini": unmatched_gemini,
         }
@@ -1608,6 +1629,15 @@ def main() -> None:
             "Skip Surya lines whose detection confidence is below this threshold "
             "(0.0–1.0). Filters ghost detections and noisy lines before NW alignment. "
             "Default: 0.35. Set to 0.0 to keep all lines."
+        ),
+    )
+    parser.add_argument(
+        "--join-rows",
+        action="store_true",
+        help=(
+            "Join side-by-side Surya boxes of one printed row (a house number and "
+            "its name, a name and its address across a dot leader) when Gemini "
+            "wrote them as one line. Off by default."
         ),
     )
     args = parser.parse_args()
@@ -1676,7 +1706,9 @@ def main() -> None:
 
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
         futures = {
-            executor.submit(align_image, img, args.model, args.force, args.quiet): img
+            executor.submit(align_image, img, args.model, args.force, args.quiet,
+                            min_surya_confidence=args.min_surya_confidence,
+                            join_rows=args.join_rows): img
             for img in images
         }
         for future in as_completed(futures):

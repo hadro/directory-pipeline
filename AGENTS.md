@@ -12,6 +12,26 @@ A strategy doc for replacing the Gemini OCR/NER steps with local open models (Ch
 
 A tiered review of what to borrow from [`UNDP-Serbia/lorya_`](https://github.com/UNDP-Serbia/lorya_) — a full-stack OCR platform (React/NestJS/Postgres + Python) for historical Serbian newspapers — lives at `docs/plans/lorya-comparison.md` (created 2026-09-15). Highest-value items: YOLOv8+DocLayNet layout detection as the missing `detect_sections` producer, crop-to-region before OCR, LiteLLM as a backend abstraction, a canonical JSON stdout envelope per stage, and an append-only `runs.jsonl` for provenance. Also lists where this repo is ahead and should not converge. Read it before starting section-detection or local-model work.
 
+## Design review: the two-pass guard and model independence
+
+An adversarial review of the pipeline's design against the goal of a modular toolkit that
+is not tied to Gemini or any other model lives at `docs/plans/design-review.md`
+(created 2026-12-09). It covers what the two-pass OCR guard actually checks, where Gemini
+sits in the file contract, how OCR-D, PAGE, ALTO and recent tools handle the same
+problems, three options for the future, and a staged migration. **Bottom line: the second
+pass supplies boxes but never checks text.** The aligner pairs lines that disagree, then
+discards Surya's reading. Unboxed Gemini lines still reach NER, and printed lines Gemini
+skipped are dropped without a record. The default `pipeline run` has no second pass at
+all. Gemini is in the data contract: `gemini_text`, nine filename patterns that require a
+`gemini` prefix, and `google-genai` as a core dependency. The recommendation is to build
+verification first, in this repo: a model-free verifier, run in shadow on files already on
+disk, whose measured rates decide how much contract and packaging work follows. It also
+names two live bugs, in `pipeline/iiif/export_annotations.py` and in the explorer's
+re-binder, with cheap fixes. It cites `path:line` against PR #17's branch, so its roadmap
+and Phase 0 references resolve once that merges. Nothing in it is decided. Read it before
+changing alignment, artifact filenames or the `gemini_text` key, or before adding an OCR or
+NER backend.
+
 ## Planned work: automatic section detection
 
 A phased implementation plan for a `detect_sections` stage — auto-drafts `sections.txt` for multi-section city directories (alphabetical / street / classified / frontmatter) so per-section NER prompts route correctly — lives at `docs/plans/section-detection-plan.md` (created 2026-06-15). The consumer side (`utils/section_utils.py` + `extract_entries.py`) already exists; only the producer is missing. Read it before starting section-detection work; best implemented locally where the gitignored `output/` data is on disk.
@@ -51,6 +71,30 @@ width-aware line floor (merged, PR #14), and the row join
 (`common.join_rows`), which helps Surya too: Tulsa's street pages, 22% wrong boxes → 8%.
 The published brewery boxes predate today's aligner: re-aligning on `main` alone takes
 Tovey's from 21% wrong to 9%.
+
+## Planned work: column separation and line placement roadmap
+
+A research-backed, phased plan for the next step change in column separation and
+entry→line placement lives at `docs/plans/column-separation-roadmap.md` (created
+2026-12-06). It combines a census of which `plan_columns()` branch the 10,515 production
+pages take, a page-image pass, the repo's own plans and evidence, and a cited literature
+and model survey. **Bottom line: the next gain is in the boxes, not the gutters.** In order:
+an error budget; `join_rows` into production; the Indra cascade per collection (not on the
+Green Books); then gutter-hoist option A and a gutter bake-off; dense-page fixes; and only
+then paid Gemini pilots (column markers, tiles, `box_2d`). Read the plan before any column,
+gutter, line-detector or binder work.
+
+**Phase 0 (the baseline) is done except the column labels** (results:
+`docs/evidence/2026-12-07-phase0-baseline/`, 2026-12-08). The error budget scores 341,515
+entries. Under today's `main` 10.9% are wrong, weak or unplaced. **The boxes on disk score
+18.7%**, so re-aligning and re-binding on today's code is worth more than any new phase. The
+join alone meets Phase 1's bars, with no picture mask needed. Per-column alignment ships on
+only 643 of 10,515 pages. Indra mirrors now exist for every census page
+(`output/_indra_lines_2048_nosplit/`). **To resume this work, start with
+`docs/session-handoff-2026-12-08.md`** (gitignored, so it exists on Josh's machine only;
+elsewhere, use the roadmap's Phase 0 Status block): the next tasks in order, the decisions waiting on
+Josh, the local-only state and how to regenerate it, and the traps. Pipeline-code changes
+from this roadmap go on their own branch off `main`, not on the roadmap branch.
 
 ## Evaluation: TypeSafe AI's Jev
 
@@ -190,6 +234,12 @@ backup puts 50 of their files back unless you pass that folder's `exclude-from-r
 - `--surya-ocr` requires GPU or Apple Silicon; slow on CPU
 - `surya-ocr` is capped `<0.20` in the `gpu` extra, and the cap is load-bearing. 0.20 removed `surya.foundation`, and 0.24 (Surya 2.5) replaced the line detector with a layout VLM that returns blocks, not lines. `uv.lock` is untracked, so without the cap a fresh `uv sync --extra gpu` installs a release `--surya-ocr` cannot import. Don't lift it without replacing line detection; see `utils/surya_version.py`. It also carries `python_version < '3.14'`: 0.17 caps Pillow below 11, which has no 3.14 build, and uv's single lock let that cap reach core installs (CI on 3.14 failed compiling Pillow). So Surya runs on Python 3.13 (`uv sync --python 3.13 --extra gpu`)
 - `--align-ocr` uses Needleman-Wunsch with city/state headings as anchors; runs a second pass on unmatched lines to catch missed columns
+- `--join-rows` (off by default) joins side-by-side Surya boxes of one printed row — a house
+  number and its name, a name and its address across a dot leader — when Gemini wrote the row
+  as one line, before the short- and margin-line filters (`utils/row_join.py`). Tulsa street
+  pages 15.8% → 7.9% wrong boxes, Green Books 90.8% good / 1.5% wrong, gold 96.3% (no margin);
+  one brewery volume falls outside its ±0.5 band. Evidence and the two open refinements:
+  `docs/evidence/2026-12-08-join-rows/`. `tools/compare_alignments.py` refuses joined files.
 - Multi-column pages are resolved by `plan_columns()` (coverage-valley gutter detection, any number of columns) and each column is aligned against its own slice of the Gemini text, so a bad anchor can no longer corrupt the rest of the page. Two guards revert to whole-page alignment: an over-large hoisted header group, and a Surya:Gemini line ratio that indicates Gemini read *across* the columns (common in city-directory cross-reference tables)
 - When the column path completes, `_alignment_cost()` (unboxed lines + inversion rate) picks between it and whole-page. That is right where it runs: travel guides and national/business directories. **On city directories the column path rarely completes** (Guard 1 via the gutter hoist on two-column pages, no locatable column start on dense ones), so the rule rarely runs there. The 2026-09-04 evidence's "fails on city directories" table was a harness artifact; see its erratum and `docs/evidence/2026-10-17-column-alignment-panel/`
 - A no-gold placement check: compare each aligned line's `gemini_text` with Surya's own text at the same bbox (`tools/compare_alignments.py` scores this between two alignments, with geometric metrics beside it). Pages where most bound lines disagree are mis-bound even when nearly everything is boxed, which the unmatched-rate outlier report cannot see
@@ -227,6 +277,12 @@ guess — a confidently wrong box is the failure this exists to prevent. Refusal
 `unplaced_entries` in each page's `*_entries.json`; collate them with
 `tools/collate_review_queue.py`.
 
+**`tools/patch_canvas_fragments.py` does not follow that rule yet.** A refused entry keeps
+whatever `canvas_fragment` it had ("Leave whatever is there"), and no `unplaced_entries` is
+written. After a re-align those are stale boxes: 375 on Tovey's, most of them wrong.
+`extract_entries.py` resets them to the bare canvas URI. Fix the tool before re-binding
+anything on disk: `docs/evidence/2026-12-07-phase0-baseline/brewery-realign/binder_gap.md`.
+
 `tools/audit_entry_bindings.py` measures placement without ground truth and is the
 before/after checkpoint for any change to alignment or binding. **Coverage is not
 placement** — that distinction cost this project several wrong conclusions; unmatched-rate
@@ -242,7 +298,8 @@ refused all 21,902 of those entries. `street_name` is now never identity, and a 
 `surname` + `given_name` binds by the full name. Re-binding Tulsa is safe again.
 
 Cross-repo handoff for the 2026-09-04 audit and the outstanding policy decision:
-`../green-books/docs/alignment-audit-2026-09-04.md`.
+`../green-books/docs/alignment-audit-2026-09-04.md`. That file is on green-books branch
+`alignment-rebind-csvs`, not on `main`.
 
 ## Supported sources
 
