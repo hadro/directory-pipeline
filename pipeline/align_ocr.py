@@ -1426,6 +1426,24 @@ def _preserve_manual_lines(
     return kept, remaining, len(manual)
 
 
+def _filter_and_order(lines: list[dict], img_w: int, page_w: int):
+    """Drop short and margin lines, then put the rest in reading order.
+
+    Returns (lines, column_groups, fallback_order). When plan_columns() resolves
+    the page, lines are the header and the substantial columns only (a minor
+    column's lines are dropped), column_groups is [header, *columns] and
+    fallback_order is the legacy order of every kept line. Otherwise lines are in
+    the legacy order and the other two are None.
+    """
+    lines = filter_margin_lines(filter_short_lines(lines), img_w)
+    column_plan = plan_columns(lines, page_w)
+    if column_plan is None:
+        return _legacy_reading_order(lines, page_w), None, None
+    header, columns = column_plan
+    return (header + [ln for col in columns for ln in col], [header] + columns,
+            _legacy_reading_order(lines, page_w))
+
+
 def align_image(
     image_path: Path,
     model: str,
@@ -1496,22 +1514,10 @@ def align_image(
         img_w, img_h = page_bbox[2], page_bbox[3]
         page_w = img_w - page_bbox[0]
 
-        lines = filter_short_lines(lines)
-        lines = filter_margin_lines(lines, img_w)
-
         # Resolve the page into columns once, here, where both the geometry and
         # the Gemini text are in scope.  build_aligned_lines needs both
         # to decide whether a column-partitioned alignment is safe.
-        column_plan   = plan_columns(lines, page_w)
-        fallback_order = None
-        if column_plan is not None:
-            header, columns = column_plan
-            column_groups  = [header] + columns
-            fallback_order = _legacy_reading_order(lines, page_w)
-            lines = header + [ln for col in columns for ln in col]
-        else:
-            column_groups = None
-            lines = _legacy_reading_order(lines, page_w)
+        lines, column_groups, fallback_order = _filter_and_order(lines, img_w, page_w)
 
         # IIIF canvas info ----------------------------------------------------
         fragment, canvas_meta = resolve_fragment_fn(image_path, img_w, img_h)
@@ -1528,9 +1534,10 @@ def align_image(
         )
 
         # Flag pages where Gemini may have merged two columns per line. Count
-        # Surya's lines before any join: where Gemini read across the columns,
-        # the join merges exactly the boxes this ratio is meant to see.
-        n_surya  = (len(filter_margin_lines(filter_short_lines(pieces), img_w))
+        # Surya's lines as they would be without the join, through the same
+        # filters and column plan: where Gemini read across the columns, the
+        # join merges exactly the boxes this ratio is meant to see.
+        n_surya  = (len(_filter_and_order(pieces, img_w, page_w)[0])
                     if joined else len(lines))
         n_gemini = len(gemini_lines)
         ratio = n_surya / n_gemini if n_gemini >= _MERGE_MIN_LINES else 0.0

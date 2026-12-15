@@ -493,10 +493,11 @@ least 75% of each piece's words fall in a single Gemini line (`utils/row_join.py
 happens before the short- and margin-line filters, where it was measured. On Tulsa's street
 pages it cut wrong entry boxes from 15.8% to 7.9% (the Phase 0 error budget, PR #17;
 first measured in `docs/evidence/2026-11-17-indra-lines/`). The output records
-`"join_rows"`. `possible_column_merge` still counts Surya's lines before the join, since a
-page where Gemini read across the columns is exactly one the join would merge.
+`"join_rows"`. `possible_column_merge` still counts Surya's lines as they would be without
+the join (through the same filters and column plan), since a page where Gemini read across
+the columns is exactly one the join would merge.
 `tools/compare_alignments.py` looks each box up in `*_surya.json`, where a joined box does
-not exist, so it cannot score a joined alignment.
+not exist, so it cannot score a joined alignment, and refuses to.
 
 **Unmatched-rate report.** After a run, the pages that left the most Gemini text unboxed
 are listed, against the volume's own 95th percentile (floored at 10%). A page near 90%

@@ -124,3 +124,36 @@ def test_merge_flag_counts_surya_lines_before_the_join(tmp_path, monkeypatch):
     or a page where Gemini read across the columns drops out of the re-OCR report."""
     img = _street_page(tmp_path, monkeypatch)
     assert _aligned(img, join_rows=True)["possible_column_merge"] is True
+
+
+def test_merge_flag_counts_what_the_column_plan_keeps(tmp_path, monkeypatch):
+    """plan_columns() drops a minor column's lines, and the flag without the join
+    counts what it kept. With the join the flag must count the same set, or a page
+    just under the ratio (here 21 of 24 boxes against 12 Gemini lines, 1.75) is
+    flagged only because the join is on, and --retry-merged re-OCRs it."""
+    import json
+    img = _street_page(tmp_path, monkeypatch)
+    monkeypatch.setattr(A, "plan_columns", lambda lines, page_w: ([], [lines[:-3]]))
+    flags = []
+    for join in (False, True):
+        assert A.align_image(img, "m", force=True, quiet=True, join_rows=join)[0] == "ok"
+        out = json.loads(img.with_name("0001_a_m_aligned.json").read_text(encoding="utf-8"))
+        flags.append(out["possible_column_merge"])
+    assert flags == [False, False]
+
+
+def test_compare_alignments_refuses_joined_alignments(tmp_path, monkeypatch):
+    """It scores boxes by looking them up in *_surya.json, where a joined box does
+    not exist; it would report a coverage collapse and an agreement gain."""
+    import json
+    import pytest
+    from tools import compare_alignments as CA
+    for d, joined in (("old", False), ("new", True)):
+        (tmp_path / d).mkdir()
+        (tmp_path / d / "0001_a_m_aligned.json").write_text(
+            json.dumps({"join_rows": joined, "lines": []}), encoding="utf-8")
+    (tmp_path / "0001_a_surya.json").write_text(json.dumps({"lines": []}), encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", ["compare_alignments", "--old", str(tmp_path / "old"),
+                                      "--new", str(tmp_path / "new"), "--surya", str(tmp_path)])
+    with pytest.raises(SystemExit, match="cannot score joined alignments"):
+        CA.main()
