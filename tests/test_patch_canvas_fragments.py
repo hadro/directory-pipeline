@@ -259,8 +259,85 @@ class TestCsvSync:
     def test_dry_run_leaves_the_csv(self, tmp_path):
         self._page(tmp_path)
         write_csv(tmp_path, self.LITE, [dict(self.HOTEL, canvas_fragment=CANVAS, image="0007_1234.jpg")])
-        patch_item_dir(tmp_path, "gemini-2.0-flash", dry_run=True)
+        stats = patch_item_dir(tmp_path, "gemini-2.0-flash", dry_run=True)
         assert read_csv(tmp_path, self.LITE)[0]["canvas_fragment"] == CANVAS
+        # but it reports what the real run would change
+        assert stats["csv_rows"] == 1
+
+    def _two_lines(self, d, entries, stem="0007_1234"):
+        write_page(d, stem, mode="multimodal", ner_slug=self.LITE,
+                   lines=[{"gemini_text": "Hotel Theresa-2090 7th Ave.",
+                           "canvas_fragment": frag(100, 200, 900, 50)},
+                          {"gemini_text": "The Parker House-627 Erie Ave.",
+                           "canvas_fragment": frag(100, 300, 900, 50)}],
+                   entries=entries)
+
+    def test_rows_pair_by_value_not_by_position(self, tmp_path):
+        """The first entry's row was removed by hand: the remaining row is the
+        second entry and must get the second entry's box."""
+        self._two_lines(tmp_path, [dict(self.HOTEL, image="0007_1234.jpg", canvas_fragment=CANVAS),
+                                   dict(self.PARKER, image="0007_1234.jpg", canvas_fragment=CANVAS)])
+        write_csv(tmp_path, self.LITE, [dict(self.PARKER, canvas_fragment=CANVAS, image="0007_1234.jpg")])
+        stats = patch_item_dir(tmp_path, "gemini-2.0-flash")
+        assert read_csv(tmp_path, self.LITE)[0]["canvas_fragment"] == frag(100, 300, 900, 50)
+        assert stats["csv_missing"] == 1 and stats["csv_unmatched"] == 0
+
+    def test_row_edited_after_extraction_still_gets_its_box(self, tmp_path):
+        """fix_entries --inplace, a spreadsheet resave (False -> FALSE) or a hand fix
+        changes a field the cache also holds; name and address still identify it."""
+        self._two_lines(tmp_path, [
+            dict(self.HOTEL, image="0007_1234.jpg", is_advertiser=False, volume_year="1925",
+                 canvas_fragment=frag(5, 6, 7, 8)),
+            dict(self.PARKER, image="0007_1234.jpg", is_advertiser=False, volume_year="1925",
+                 canvas_fragment=frag(5, 6, 7, 8)),
+        ])
+        write_csv(tmp_path, self.LITE, [
+            dict(self.PARKER, canvas_fragment=frag(5, 6, 7, 8), image="0007_1234.jpg",
+                 is_advertiser="FALSE", volume_year="1911"),
+            {"name": "HOTEL THERÉSA", "address": "2090 7th Ave", "canvas_fragment": frag(5, 6, 7, 8),
+             "image": "0007_1234.jpg", "is_advertiser": "FALSE", "volume_year": "1911"},
+        ])
+        stats = patch_item_dir(tmp_path, "gemini-2.0-flash")
+        rows = read_csv(tmp_path, self.LITE)
+        assert [r["canvas_fragment"] for r in rows] == [frag(100, 300, 900, 50), frag(100, 200, 900, 50)]
+        assert rows[0]["volume_year"] == "1911"   # nothing else changes
+        assert stats["csv_rows"] == 2 and stats["csv_unmatched"] == 0
+
+    def test_a_row_matching_no_entry_is_reported_and_left(self, tmp_path):
+        self._page(tmp_path)
+        write_csv(tmp_path, self.LITE, [
+            dict(self.HOTEL, canvas_fragment=CANVAS, image="0007_1234.jpg"),
+            {"name": "Someone Else", "address": "1 A St.", "canvas_fragment": frag(5, 6, 7, 8),
+             "image": "0007_1234.jpg"},
+        ])
+        stats = patch_item_dir(tmp_path, "gemini-2.0-flash")
+        rows = read_csv(tmp_path, self.LITE)
+        assert rows[1]["canvas_fragment"] == frag(5, 6, 7, 8)
+        assert stats["csv_unmatched"] == 1
+
+    def test_rows_on_pages_not_bound_are_not_counted(self, tmp_path):
+        self._page(tmp_path)
+        write_csv(tmp_path, self.LITE, [
+            dict(self.HOTEL, canvas_fragment=CANVAS, image="0007_1234.jpg"),
+            dict(self.PARKER, canvas_fragment=frag(5, 6, 7, 8), image="0099_1234.jpg"),
+        ])
+        stats = patch_item_dir(tmp_path, "gemini-2.0-flash")
+        assert stats["csv_unmatched"] == 0
+        assert read_csv(tmp_path, self.LITE)[1]["canvas_fragment"] == frag(5, 6, 7, 8)
+
+    def test_a_ragged_row_does_not_truncate_the_csv(self, tmp_path):
+        """A hand-edited row with a stray trailing cell used to raise mid-write,
+        after the file had been emptied."""
+        self._page(tmp_path)
+        path = tmp_path / f"entries_{self.LITE}.csv"
+        path.write_text("name,address,canvas_fragment,image\n"
+                        f'Hotel Theresa,2090 7th Ave.,"{CANVAS}",0007_1234.jpg\n'
+                        f'Jones,,"{CANVAS}",0099_1234.jpg,stray\n', encoding="utf-8")
+        patch_item_dir(tmp_path, "gemini-2.0-flash")
+        rows = read_csv(tmp_path, self.LITE)
+        assert [r["name"] for r in rows] == ["Hotel Theresa", "Jones"]
+        assert rows[0]["canvas_fragment"] == frag(100, 200, 900, 50)
+        assert not list(tmp_path.glob("*.tmp"))
 
 
 class TestPageMatching:
@@ -304,4 +381,4 @@ class TestCounters:
         """The caller sums these; a missing key was a KeyError."""
         stats = patch_item_dir(tmp_path, "gemini-2.0-flash")
         assert set(stats) == {"patched", "reset", "skipped", "no_match", "unplaced",
-                              "csv_rows", "csv_missing"}
+                              "csv_rows", "csv_unmatched", "csv_missing"}

@@ -869,7 +869,10 @@ Uses the same matcher as `extract_entries.py` (`utils/entry_binding.py`), with t
 same refusal rule: an entry no line matches confidently gets the bare canvas URI,
 not its old box, and is listed in the page's `unplaced_entries`. In each existing
 `entries_{model}.csv` only `canvas_fragment` changes; the CSV is never rebuilt from the
-cache files, which lack `volume_section` and can hold rows removed from the CSV.
+cache files, which lack `volume_section` and can hold rows removed from the CSV. Rows are
+paired with entries by every field, then by name and address, so a row edited after
+extraction still gets its box. A row matching neither keeps its old box, and the run ends
+with a `WARNING` naming its folder.
 
 ```bash
 python tools/patch_canvas_fragments.py output/my_volume/ \

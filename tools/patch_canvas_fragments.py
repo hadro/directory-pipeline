@@ -13,7 +13,9 @@ An entry no line matches confidently is reset to the bare canvas URI and listed
 in the page's unplaced_entries, as extract_entries.py does: after a re-align its
 old box belongs to a different line set. Collate them with
 tools/collate_review_queue.py. Each existing entries_{model}.csv is patched in
-place (canvas_fragment only); no CSV is created or rebuilt.
+place (canvas_fragment only); no CSV is created or rebuilt. Rows are paired with
+entries by every field, then by name and address; a row matching neither keeps
+its box and is reported in a closing WARNING.
 
 --aligned-model defaults to the model slug most common among the aligned files
 under the directory. That reproduces the old gemini-2.0-flash default on the
@@ -24,12 +26,16 @@ explicitly where a tree mixes models.
 import argparse
 import csv
 import json
+import os
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from utils.entry_binding import bind_entries, order_violations, review_queue  # noqa: E402
+from utils.entry_binding import (  # noqa: E402
+    bind_entries, identity_tokens, order_violations, review_queue,
+)
 from utils.models import DEFAULT_OCR_MODEL, discover_ocr_slug, model_slug  # noqa: E402
 
 
@@ -39,7 +45,7 @@ _CACHE_NAME = re.compile(r"_(gemini[-\w.]+)_entries\.json$")
 
 def patch_item_dir(item_dir: Path, aligned_model_slug: str, dry_run: bool = False) -> dict:
     stats = {"patched": 0, "reset": 0, "skipped": 0, "no_match": 0, "unplaced": 0,
-             "csv_rows": 0, "csv_missing": 0}
+             "csv_rows": 0, "csv_unmatched": 0, "csv_missing": 0}
     aligned_suffix = f"_{aligned_model_slug}_aligned.json"
     aligned_files = sorted(item_dir.glob(f"*{aligned_suffix}"))
     if not aligned_files:
@@ -135,12 +141,15 @@ def patch_item_dir(item_dir: Path, aligned_model_slug: str, dry_run: bool = Fals
         if m:
             bound.setdefault(m.group(1), []).extend((e.get("image") or image, e) for e in entries)
 
-    if not dry_run:
-        for ner_slug, pairs in bound.items():
-            changed, missing = sync_csv(item_dir / f"entries_{ner_slug}.csv", pairs)
-            stats["csv_rows"] += changed
-            stats["csv_missing"] += missing
+    # Matched even on a dry run, so the preview reports the CSV as the real run would.
+    for ner_slug, pairs in bound.items():
+        csv_stats = sync_csv(item_dir / f"entries_{ner_slug}.csv", pairs, dry_run=dry_run)
+        for key in ("csv_rows", "csv_unmatched", "csv_missing"):
+            stats[key] += csv_stats[key]
     return stats
+
+
+_SKIP = ("canvas_fragment", "image")
 
 
 def _cell(v) -> str:
@@ -148,48 +157,97 @@ def _cell(v) -> str:
     return "" if v is None else str(v)
 
 
-def sync_csv(csv_path: Path, pairs: list[tuple[str, dict]]) -> tuple[int, int]:
+def _identity_key(fields: dict, entry: dict) -> tuple:
+    """The entry's identity tokens (name, then address), read from *fields* in the
+    entry's own field order, with accents folded to ASCII."""
+    folded = {k: unicodedata.normalize("NFKD", _cell(fields.get(k)))
+                 .encode("ascii", "ignore").decode() for k in entry}
+    return tuple(identity_tokens(folded))
+
+
+def pair_rows(rows: list[dict], pairs: list[tuple[str, dict]]):
+    """Pair CSV rows with the bound entries of the same image.
+
+    First by every field the entry carries. Then, for what is left, by the entry's
+    identity text (name and address; case, punctuation and accents ignored), so
+    a row edited in another field after extraction (fix_entries --inplace, a
+    spreadsheet resave that writes FALSE for False, a hand fix) still gets its
+    box. Equal keys pair up in order. Rows on images this run did not bind are
+    not considered.
+
+    Returns (matched (row, entry) pairs, rows with no entry, entries with no row).
+    """
+    by_image: dict[str, list[dict]] = {}
+    for image, entry in pairs:
+        by_image.setdefault(image, []).append(entry)
+
+    matched: list[tuple[dict, dict]] = []
+    left: list[dict] = []
+    for row in rows:
+        image = row.get("image") or ""
+        if image not in by_image:
+            continue
+        cands = by_image[image]
+        for i, entry in enumerate(cands):
+            if all(row.get(k) == _cell(v) for k, v in entry.items() if k not in _SKIP):
+                matched.append((row, cands.pop(i)))
+                break
+        else:
+            left.append(row)
+
+    unmatched: list[dict] = []
+    for row in left:
+        cands = by_image[row.get("image") or ""]
+        for i, entry in enumerate(cands):
+            key = _identity_key(entry, entry)
+            if key and key == _identity_key(row, entry):
+                matched.append((row, cands.pop(i)))
+                break
+        else:
+            unmatched.append(row)
+    return matched, unmatched, [e for c in by_image.values() for e in c]
+
+
+def sync_csv(csv_path: Path, pairs: list[tuple[str, dict]], dry_run: bool = False) -> dict:
     """Copy each bound entry's canvas_fragment onto its row of an existing CSV.
 
     Only that column changes. The CSV is not rebuilt from the cache files: it can
     hold columns they lack (extract_entries adds volume_section after writing
     them; later steps add others) and lack rows they still hold (removed by hand).
-    A row is its entry when the image and every other field the entry carries
-    match; duplicates pair up in order. Returns (rows changed, entries with no
-    row); a volume with no CSV for this model gets none.
+    Rows are paired with entries by pair_rows(). A volume with no CSV for this
+    model gets none. Returns counts: csv_rows (rows changed), csv_unmatched (rows
+    on a bound image that match no entry; their box is left as it was) and
+    csv_missing (entries with no row).
     """
+    stats = {"csv_rows": 0, "csv_unmatched": 0, "csv_missing": 0}
     if not csv_path.exists():
-        return 0, 0
+        return stats
     with csv_path.open(newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         fieldnames = reader.fieldnames or []
         rows = list(reader)
     if "canvas_fragment" not in fieldnames or "image" not in fieldnames:
-        return 0, len(pairs)
+        stats["csv_missing"] = len(pairs)
+        return stats
 
-    by_image: dict[str, list[dict]] = {}
-    for image, entry in pairs:
-        by_image.setdefault(image, []).append(entry)
+    matched, unmatched, missing = pair_rows(rows, pairs)
+    for row, entry in matched:
+        frag = _cell(entry.get("canvas_fragment"))
+        if row["canvas_fragment"] != frag:
+            row["canvas_fragment"] = frag
+            stats["csv_rows"] += 1
+    stats["csv_unmatched"] = len(unmatched)
+    stats["csv_missing"] = len(missing)
 
-    changed = 0
-    for row in rows:
-        cands = by_image.get(row.get("image") or "", [])
-        for i, entry in enumerate(cands):
-            if all(row.get(k) == _cell(v) for k, v in entry.items()
-                   if k not in ("canvas_fragment", "image")):
-                del cands[i]
-                frag = _cell(entry.get("canvas_fragment"))
-                if row["canvas_fragment"] != frag:
-                    row["canvas_fragment"] = frag
-                    changed += 1
-                break
-
-    if changed:
-        with csv_path.open("w", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(f, fieldnames=fieldnames)
+    if stats["csv_rows"] and not dry_run:
+        # Written beside the CSV and renamed over it, so a failure cannot truncate it.
+        tmp = csv_path.with_name(csv_path.name + ".tmp")
+        with tmp.open("w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
             writer.writeheader()
             writer.writerows(rows)
-    return changed, sum(len(c) for c in by_image.values())
+        os.replace(tmp, csv_path)
+    return stats
 
 
 def main() -> None:
@@ -226,7 +284,8 @@ def main() -> None:
         print(f"No item directories found under {root}", file=sys.stderr)
         sys.exit(1)
 
-    total_patched = total_reset = total_no_match = total_unplaced = 0
+    totals: dict[str, int] = {}
+    unmatched_dirs: list[str] = []
     for item_dir in item_dirs:
         stats = patch_item_dir(item_dir, aligned_slug, dry_run=args.dry_run)
         label = item_dir.name
@@ -234,15 +293,22 @@ def main() -> None:
               f" (reset to the bare canvas URI={stats['reset']})"
               f" no_match={stats['no_match']} skipped={stats['skipped']}"
               f" csv_rows_updated={stats['csv_rows']}"
-              + (f" csv_entries_without_a_row={stats['csv_missing']}" if stats["csv_missing"] else ""))
-        total_patched += stats["patched"]
-        total_reset += stats["reset"]
-        total_no_match += stats["no_match"]
-        total_unplaced += stats["unplaced"]
+              + (f" csv_rows_not_matched={stats['csv_unmatched']}" if stats["csv_unmatched"] else "")
+              + (f" entries_with_no_csv_row={stats['csv_missing']}" if stats["csv_missing"] else ""))
+        for key, n in stats.items():
+            totals[key] = totals.get(key, 0) + n
+        if stats["csv_unmatched"]:
+            unmatched_dirs.append(label)
 
-    print(f"\nTotal: {total_patched} fragments patched, {total_unplaced} entries left"
-          f" unplaced (no line matched strongly enough; {total_reset} of them changed"
-          f" to the bare canvas URI), {total_no_match} pages with no aligned data")
+    print(f"\nTotal: {totals['patched']} fragments patched, {totals['unplaced']} entries left"
+          f" unplaced (no line matched strongly enough; {totals['reset']} of them changed"
+          f" to the bare canvas URI), {totals['no_match']} pages with no aligned data."
+          f" CSV: {totals['csv_rows']} rows updated, {totals['csv_missing']} entries with"
+          f" no CSV row")
+    if unmatched_dirs:
+        print(f"WARNING: {totals['csv_unmatched']} CSV rows matched no entry, by every"
+              f" field or by name and address, and kept the box they had, which may be"
+              f" stale: {', '.join(unmatched_dirs)}")
     if args.dry_run:
         print("(dry run — no files written)")
 

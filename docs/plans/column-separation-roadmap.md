@@ -761,6 +761,8 @@ split, E8 Go Guide spreads.
   refused entry's old box: 375 on Tovey's. Details in
   `docs/evidence/2026-12-07-phase0-baseline/brewery-realign/binder_gap.md`. Check whether the
   brewery-guides site's 2026-11-22 re-bind (`c2116d1`) left stale boxes the same way.
+  *Status 2026-12-13: the tool is fixed (branch `claude/patch-refusal-unplaced`). The site
+  check is still open.*
 - **Publish once:** re-align and re-bind the published collections on the final `main`. Phase
   0 measured this step alone at 26,686 fewer budget entries across the scored collections,
   more than any phase. If the later phases stall, consider doing it early. Patch
