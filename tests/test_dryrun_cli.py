@@ -94,3 +94,23 @@ def test_cli_ocr_subcommand_passthrough(workdir):
     assert f"-m pipeline.run_surya_ocr {VOL}" in out
     assert f"-m pipeline.run_gemini_ocr {VOL} --flex" in out
     assert f"-m pipeline.align_ocr {VOL}" in out
+
+
+def test_guided_cli_passes_join_rows(workdir):
+    """`pipeline guided` runs the aligner, so it must be able to turn on the row
+    join; `ocr` alone left the flag unreachable from the human-in-the-loop arc."""
+    res = subprocess.run(
+        [sys.executable, "-m", "cli.main", "guided", VOL, "--join-rows", "--dry-run"],
+        cwd=workdir, capture_output=True, text=True, timeout=120,
+    )
+    assert res.returncode == 0, res.stderr
+    out = res.stdout + res.stderr
+    align = [ln for ln in out.splitlines() if "pipeline.align_ocr" in ln]
+    assert align and "--join-rows" in align[0]
+
+    off = subprocess.run(
+        [sys.executable, "-m", "cli.main", "guided", VOL, "--dry-run"],
+        cwd=workdir, capture_output=True, text=True, timeout=120,
+    )
+    assert off.returncode == 0, off.stderr
+    assert "--join-rows" not in off.stdout + off.stderr

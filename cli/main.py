@@ -113,6 +113,9 @@ def _parser_guided() -> argparse.ArgumentParser:
                    help="Path to sections.txt marking structural boundaries")
     p.add_argument("--workers", "-w", type=int, metavar="N", default=None,
                    help="Parallel workers (default: 8 in guided mode)")
+    p.add_argument("--join-rows", action="store_true",
+                   help="Join side-by-side Surya boxes of one printed row that Gemini "
+                        "wrote as one line (off by default)")
     p.add_argument("--flex", action=argparse.BooleanOptionalAction, default=True,
                    help="Use Gemini Flex inference (~50%% cheaper, 1–15 min latency). "
                         "On by default. Pass --no-flex for time-sensitive runs.")
@@ -130,6 +133,7 @@ def _guided(args: argparse.Namespace) -> None:
     if args.ocr_prompt:  cmd += ["--ocr-prompt", args.ocr_prompt]
     if args.sections:    cmd += ["--sections", args.sections]
     if args.workers:     cmd += ["--workers", str(args.workers)]
+    if args.join_rows:   cmd.append("--join-rows")
     if not args.flex:    cmd.append("--no-flex")
     if args.slug:        cmd += ["--slug", args.slug]
     if args.dry_run:     cmd.append("--dry-run")

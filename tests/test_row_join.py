@@ -51,6 +51,13 @@ def test_no_gemini_text_joins_nothing():
     assert len(join_rows(lines, [])) == 2
 
 
+def test_a_piece_with_no_text_never_joins():
+    """An empty piece shares no words with any line, so it must stay on its own
+    rather than being welded to a neighbour's box."""
+    lines = [box(100, 100, 180, 130, ""), box(500, 100, 900, 130, "Smith John lab")]
+    assert len(join_rows(lines, ["Smith John lab"])) == 2
+
+
 def test_join_is_off_by_default():
     assert inspect.signature(A.align_image).parameters["join_rows"].default is False
 
