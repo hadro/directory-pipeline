@@ -15,7 +15,9 @@ old box belongs to a different line set. Collate them with
 tools/collate_review_queue.py. Each existing entries_{model}.csv is patched in
 place (canvas_fragment only); no CSV is created or rebuilt. Rows are paired with
 entries by every field, then by name and address; a row matching neither keeps
-its box and is reported in a closing WARNING.
+its box and is reported in a closing WARNING, as are rows on pages this run did
+not bind. Cache JSON and CSV writes go through a temp file renamed over the
+original.
 
 --aligned-model defaults to the model slug most common among the aligned files
 under the directory. That reproduces the old gemini-2.0-flash default on the
@@ -45,7 +47,8 @@ _CACHE_NAME = re.compile(r"_(gemini[-\w.]+)_entries\.json$")
 
 def patch_item_dir(item_dir: Path, aligned_model_slug: str, dry_run: bool = False) -> dict:
     stats = {"patched": 0, "reset": 0, "skipped": 0, "no_match": 0, "unplaced": 0,
-             "csv_rows": 0, "csv_unmatched": 0, "csv_missing": 0}
+             "csv_rows": 0, "csv_unmatched": 0, "csv_missing": 0,
+             "csv_unbound": 0, "csv_bad_schema": 0}
     aligned_suffix = f"_{aligned_model_slug}_aligned.json"
     aligned_files = sorted(item_dir.glob(f"*{aligned_suffix}"))
     if not aligned_files:
@@ -135,7 +138,8 @@ def patch_item_dir(item_dir: Path, aligned_model_slug: str, dry_run: bool = Fals
         if (moved or queue_changed) and not dry_run:
             if moved:   # mode also records how NER saw the page; keep it unless a box moved
                 data["mode"] = "aligned-patched"
-            cache_path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+            _atomic_write(cache_path, lambda p: p.write_text(
+                json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8"))
 
         m = _CACHE_NAME.search(cache_path.name)
         if m:
@@ -144,9 +148,25 @@ def patch_item_dir(item_dir: Path, aligned_model_slug: str, dry_run: bool = Fals
     # Matched even on a dry run, so the preview reports the CSV as the real run would.
     for ner_slug, pairs in bound.items():
         csv_stats = sync_csv(item_dir / f"entries_{ner_slug}.csv", pairs, dry_run=dry_run)
-        for key in ("csv_rows", "csv_unmatched", "csv_missing"):
+        for key in ("csv_rows", "csv_unmatched", "csv_missing",
+                    "csv_unbound", "csv_bad_schema"):
             stats[key] += csv_stats[key]
     return stats
+
+
+def _atomic_write(path: Path, write_fn) -> None:
+    """Write through a temporary file beside *path* and rename it over, so a
+    failure cannot truncate the original. Remove the temporary file on failure."""
+    tmp = path.with_name(path.name + ".tmp")
+    try:
+        write_fn(tmp)
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            tmp.unlink()
+        except OSError:
+            pass
+        raise
 
 
 _SKIP = ("canvas_fragment", "image")
@@ -157,11 +177,17 @@ def _cell(v) -> str:
     return "" if v is None else str(v)
 
 
+def _fold(text: str) -> str:
+    """Case-fold and remove accents while keeping letters without a decomposed
+    ASCII form (ø, ß, non-Latin scripts) and folding ß to ss."""
+    decomposed = unicodedata.normalize("NFKD", text.casefold())
+    return "".join(ch for ch in decomposed if unicodedata.category(ch) != "Mn")
+
+
 def _identity_key(fields: dict, entry: dict) -> tuple:
     """The entry's identity tokens (name, then address), read from *fields* in the
-    entry's own field order, with accents folded to ASCII."""
-    folded = {k: unicodedata.normalize("NFKD", _cell(fields.get(k)))
-                 .encode("ascii", "ignore").decode() for k in entry}
+    entry's own field order, with case and accents folded."""
+    folded = {k: _fold(_cell(fields.get(k))) for k in entry}
     return tuple(identity_tokens(folded))
 
 
@@ -175,7 +201,8 @@ def pair_rows(rows: list[dict], pairs: list[tuple[str, dict]]):
     box. Equal keys pair up in order. Rows on images this run did not bind are
     not considered.
 
-    Returns (matched (row, entry) pairs, rows with no entry, entries with no row).
+    Returns (matched (row, entry) pairs, rows with no entry, entries with no row,
+    rows on images this run did not bind).
     """
     by_image: dict[str, list[dict]] = {}
     for image, entry in pairs:
@@ -183,9 +210,11 @@ def pair_rows(rows: list[dict], pairs: list[tuple[str, dict]]):
 
     matched: list[tuple[dict, dict]] = []
     left: list[dict] = []
+    unbound: list[dict] = []
     for row in rows:
         image = row.get("image") or ""
         if image not in by_image:
+            unbound.append(row)
             continue
         cands = by_image[image]
         for i, entry in enumerate(cands):
@@ -205,7 +234,7 @@ def pair_rows(rows: list[dict], pairs: list[tuple[str, dict]]):
                 break
         else:
             unmatched.append(row)
-    return matched, unmatched, [e for c in by_image.values() for e in c]
+    return matched, unmatched, [e for c in by_image.values() for e in c], unbound
 
 
 def sync_csv(csv_path: Path, pairs: list[tuple[str, dict]], dry_run: bool = False) -> dict:
@@ -216,21 +245,25 @@ def sync_csv(csv_path: Path, pairs: list[tuple[str, dict]], dry_run: bool = Fals
     them; later steps add others) and lack rows they still hold (removed by hand).
     Rows are paired with entries by pair_rows(). A volume with no CSV for this
     model gets none. Returns counts: csv_rows (rows changed), csv_unmatched (rows
-    on a bound image that match no entry; their box is left as it was) and
-    csv_missing (entries with no row).
+    on a bound image that match no entry; their box is left as it was),
+    csv_missing (entries with no row), csv_unbound (rows on images this run did
+    not bind) and csv_bad_schema (CSV lacks canvas_fragment or image).
     """
-    stats = {"csv_rows": 0, "csv_unmatched": 0, "csv_missing": 0}
+    stats = {"csv_rows": 0, "csv_unmatched": 0, "csv_missing": 0,
+             "csv_unbound": 0, "csv_bad_schema": 0}
     if not csv_path.exists():
         return stats
-    with csv_path.open(newline="", encoding="utf-8") as f:
+    # utf-8-sig: Excel's "CSV UTF-8" and other spreadsheet resaves prepend a BOM,
+    # which would otherwise become part of the first fieldname.
+    with csv_path.open(newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         fieldnames = reader.fieldnames or []
         rows = list(reader)
     if "canvas_fragment" not in fieldnames or "image" not in fieldnames:
-        stats["csv_missing"] = len(pairs)
+        stats["csv_bad_schema"] = 1
         return stats
 
-    matched, unmatched, missing = pair_rows(rows, pairs)
+    matched, unmatched, missing, unbound = pair_rows(rows, pairs)
     for row, entry in matched:
         frag = _cell(entry.get("canvas_fragment"))
         if row["canvas_fragment"] != frag:
@@ -238,15 +271,16 @@ def sync_csv(csv_path: Path, pairs: list[tuple[str, dict]], dry_run: bool = Fals
             stats["csv_rows"] += 1
     stats["csv_unmatched"] = len(unmatched)
     stats["csv_missing"] = len(missing)
+    stats["csv_unbound"] = len(unbound)
 
     if stats["csv_rows"] and not dry_run:
+        def write_csv(p: Path) -> None:
+            with p.open("w", newline="", encoding="utf-8") as f:
+                writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
+                writer.writeheader()
+                writer.writerows(rows)
         # Written beside the CSV and renamed over it, so a failure cannot truncate it.
-        tmp = csv_path.with_name(csv_path.name + ".tmp")
-        with tmp.open("w", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
-            writer.writeheader()
-            writer.writerows(rows)
-        os.replace(tmp, csv_path)
+        _atomic_write(csv_path, write_csv)
     return stats
 
 
@@ -286,6 +320,8 @@ def main() -> None:
 
     totals: dict[str, int] = {}
     unmatched_dirs: list[str] = []
+    unbound_dirs: list[str] = []
+    bad_schema_dirs: list[str] = []
     for item_dir in item_dirs:
         stats = patch_item_dir(item_dir, aligned_slug, dry_run=args.dry_run)
         label = item_dir.name
@@ -294,11 +330,17 @@ def main() -> None:
               f" no_match={stats['no_match']} skipped={stats['skipped']}"
               f" csv_rows_updated={stats['csv_rows']}"
               + (f" csv_rows_not_matched={stats['csv_unmatched']}" if stats["csv_unmatched"] else "")
-              + (f" entries_with_no_csv_row={stats['csv_missing']}" if stats["csv_missing"] else ""))
+              + (f" entries_with_no_csv_row={stats['csv_missing']}" if stats["csv_missing"] else "")
+              + (f" csv_rows_on_unbound_pages={stats['csv_unbound']}" if stats["csv_unbound"] else "")
+              + (" csv_bad_schema=1" if stats["csv_bad_schema"] else ""))
         for key, n in stats.items():
             totals[key] = totals.get(key, 0) + n
         if stats["csv_unmatched"]:
             unmatched_dirs.append(label)
+        if stats["csv_unbound"]:
+            unbound_dirs.append(label)
+        if stats["csv_bad_schema"]:
+            bad_schema_dirs.append(label)
 
     print(f"\nTotal: {totals['patched']} fragments patched, {totals['unplaced']} entries left"
           f" unplaced (no line matched strongly enough; {totals['reset']} of them changed"
@@ -309,6 +351,13 @@ def main() -> None:
         print(f"WARNING: {totals['csv_unmatched']} CSV rows matched no entry, by every"
               f" field or by name and address, and kept the box they had, which may be"
               f" stale: {', '.join(unmatched_dirs)}")
+    if unbound_dirs:
+        print(f"WARNING: {totals['csv_unbound']} CSV rows are on images this run did not"
+              f" bind (no aligned data, skipped page, or missing cache) and kept the box"
+              f" they had: {', '.join(unbound_dirs)}")
+    if bad_schema_dirs:
+        print(f"WARNING: {totals['csv_bad_schema']} CSV file(s) lack the canvas_fragment"
+              f" or image column and were not updated: {', '.join(bad_schema_dirs)}")
     if args.dry_run:
         print("(dry run — no files written)")
 

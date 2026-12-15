@@ -871,8 +871,10 @@ not its old box, and is listed in the page's `unplaced_entries`. In each existin
 `entries_{model}.csv` only `canvas_fragment` changes; the CSV is never rebuilt from the
 cache files, which lack `volume_section` and can hold rows removed from the CSV. Rows are
 paired with entries by every field, then by name and address, so a row edited after
-extraction still gets its box. A row matching neither keeps its old box, and the run ends
-with a `WARNING` naming its folder.
+extraction still gets its box. A row matching neither keeps its old box, as do rows on
+pages this run did not bind (no aligned data or skipped mode); the run ends with `WARNING`
+lines naming their folders. A CSV without the `canvas_fragment` or `image` column is
+warned about instead of being treated as all-missing rows.
 
 ```bash
 python tools/patch_canvas_fragments.py output/my_volume/ \

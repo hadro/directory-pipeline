@@ -315,7 +315,7 @@ class TestCsvSync:
         assert rows[1]["canvas_fragment"] == frag(5, 6, 7, 8)
         assert stats["csv_unmatched"] == 1
 
-    def test_rows_on_pages_not_bound_are_not_counted(self, tmp_path):
+    def test_rows_on_pages_not_bound_are_reported_separately(self, tmp_path):
         self._page(tmp_path)
         write_csv(tmp_path, self.LITE, [
             dict(self.HOTEL, canvas_fragment=CANVAS, image="0007_1234.jpg"),
@@ -323,7 +323,78 @@ class TestCsvSync:
         ])
         stats = patch_item_dir(tmp_path, "gemini-2.0-flash")
         assert stats["csv_unmatched"] == 0
+        assert stats["csv_unbound"] == 1
         assert read_csv(tmp_path, self.LITE)[1]["canvas_fragment"] == frag(5, 6, 7, 8)
+
+    def test_a_bom_csv_is_still_paired(self, tmp_path):
+        """Excel's "CSV UTF-8" writes a UTF-8 BOM, which used to become part of
+        the first column name and break both pairing tiers."""
+        self._page(tmp_path)
+        write_csv(tmp_path, self.LITE, [
+            dict(self.HOTEL, canvas_fragment=CANVAS, image="0007_1234.jpg")])
+        path = tmp_path / f"entries_{self.LITE}.csv"
+        path.write_text("\ufeff" + path.read_text(encoding="utf-8"), encoding="utf-8")
+        stats = patch_item_dir(tmp_path, "gemini-2.0-flash")
+        rows = read_csv(tmp_path, self.LITE)
+        assert rows[0]["canvas_fragment"] == frag(100, 200, 900, 50)
+        assert stats["csv_rows"] == 1 and stats["csv_unmatched"] == 0
+
+    def test_accent_folding_keeps_eszett(self, tmp_path):
+        """Straße and Strasse must fold to the same identity key."""
+        write_page(tmp_path, "0010_1234", mode="multimodal", ner_slug=self.LITE,
+                   lines=[{"gemini_text": "Strasse Hotel-1 A St.",
+                           "canvas_fragment": frag(100, 200, 900, 50)}],
+                   entries=[{"name": "Strasse Hotel", "address": "1 A St.",
+                             "image": "0010_1234.jpg", "is_advertiser": False,
+                             "canvas_fragment": CANVAS}])
+        write_csv(tmp_path, self.LITE, [
+            {"name": "Straße Hotel", "address": "1 A St.", "canvas_fragment": CANVAS,
+             "image": "0010_1234.jpg", "is_advertiser": "FALSE"}])
+        stats = patch_item_dir(tmp_path, "gemini-2.0-flash")
+        assert read_csv(tmp_path, self.LITE)[0]["canvas_fragment"] == frag(100, 200, 900, 50)
+        assert stats["csv_rows"] == 1 and stats["csv_unmatched"] == 0
+
+    def test_a_csv_without_the_expected_columns_is_reported(self, tmp_path):
+        self._page(tmp_path)
+        path = tmp_path / f"entries_{self.LITE}.csv"
+        path.write_text("name,address\nHotel Theresa,2090 7th Ave.\n", encoding="utf-8")
+        stats = patch_item_dir(tmp_path, "gemini-2.0-flash")
+        assert stats["csv_bad_schema"] == 1 and stats["csv_missing"] == 0
+        assert path.read_text(encoding="utf-8") == "name,address\nHotel Theresa,2090 7th Ave.\n"
+
+    def test_second_run_is_a_no_op(self, tmp_path):
+        self._page(tmp_path)
+        write_csv(tmp_path, self.LITE, [
+            dict(self.HOTEL, canvas_fragment=CANVAS, image="0007_1234.jpg")])
+        first = patch_item_dir(tmp_path, "gemini-2.0-flash")
+        cache = tmp_path / f"0007_1234_{self.LITE}_entries.json"
+        csv_path = tmp_path / f"entries_{self.LITE}.csv"
+        cache_text, csv_text = cache.read_text(encoding="utf-8"), csv_path.read_text(encoding="utf-8")
+        second = patch_item_dir(tmp_path, "gemini-2.0-flash")
+        assert first["csv_rows"] == 1
+        assert second["csv_rows"] == 0 and second["patched"] == 0 and second["reset"] == 0
+        assert cache.read_text(encoding="utf-8") == cache_text
+        assert csv_path.read_text(encoding="utf-8") == csv_text
+
+    def test_failed_cache_write_keeps_the_original(self, tmp_path, monkeypatch):
+        """The cache is written atomically, like the CSV: a failure leaves no
+        truncated file and no .tmp behind."""
+        self._page(tmp_path)
+        cache = tmp_path / f"0007_1234_{self.LITE}_entries.json"
+        original = cache.read_text(encoding="utf-8")
+
+        def boom(src, dst):
+            raise OSError("disk full")
+
+        monkeypatch.setattr("tools.patch_canvas_fragments.os.replace", boom)
+        try:
+            patch_item_dir(tmp_path, "gemini-2.0-flash")
+        except OSError:
+            pass
+        else:
+            raise AssertionError("expected the simulated write failure")
+        assert cache.read_text(encoding="utf-8") == original
+        assert not list(tmp_path.glob("*.tmp"))
 
     def test_a_ragged_row_does_not_truncate_the_csv(self, tmp_path):
         """A hand-edited row with a stray trailing cell used to raise mid-write,
@@ -381,4 +452,5 @@ class TestCounters:
         """The caller sums these; a missing key was a KeyError."""
         stats = patch_item_dir(tmp_path, "gemini-2.0-flash")
         assert set(stats) == {"patched", "reset", "skipped", "no_match", "unplaced",
-                              "csv_rows", "csv_unmatched", "csv_missing"}
+                              "csv_rows", "csv_unmatched", "csv_missing",
+                              "csv_unbound", "csv_bad_schema"}
